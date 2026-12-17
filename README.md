@@ -1,11 +1,17 @@
 # YouTube Studio for Mobile
 
+![Greasy Fork Downloads](https://img.shields.io/greasyfork/dt/611413?label=Greasy%20Fork) [![Build and release userscript](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml/badge.svg)](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml)
+
 This userscript makes the web version of YouTube Studio easier to use on smartphones and in narrow desktop windows. The layout adapts to the window width. Touch controls also work on wider screens, including iPads in landscape mode.
 
 ## Installation
 
-1. Get the `youtube-studio-mobile.user.js` file. If you don't have a copy, follow the [build instructions](docs/development.md) to generate it.
-2. On iPhone or iPad, import the file into a Safari extension that supports userscripts. On Android, use a browser or extension that supports userscripts. You can also create a new script and paste in the entire contents of the file.
+1. Get the [`youtube-studio-mobile.user.js`](https://github.com/k-kozika/ytstudio-mobile/releases/latest/download/youtube-studio-mobile.user.js) file.
+You can either build it locally by following the [build instructions](docs/development.md), or get it from [Greasy Fork](https://greasyfork.org/scripts/611413).
+2. Install the userscript using a compatible app or browser extension:
+- iOS / iPadOS (Safari): [Userscripts](https://apps.apple.com/app/id1463298887)
+- Android (Firefox): [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/)
+Import the downloaded file into your userscript manager, or create a new script and paste the entire contents of the file.
 3. Allow the script to run on `studio.youtube.com` and reload [YouTube Studio](https://studio.youtube.com/). If you only see a prompt to use the app, request the desktop site in your browser.
 
 To update an older version, replace the existing “YouTube Studio Mobile” script with the new file and reload any open Studio tabs.
