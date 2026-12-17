@@ -15,6 +15,8 @@ function viewport(head: HTMLHeadElement) {
       head.append(meta);
     }
     if (meta.content !== content) meta.content = content;
+    // The removal request dialog resets this same tag to width=980 on close.
+    changes.observe(meta, { attributeFilter: ['content'] })
     tags.forEach((tag, index) => {
       if (index) tag.remove();
     });
@@ -22,12 +24,14 @@ function viewport(head: HTMLHeadElement) {
   // The parser and late page modules can insert their own viewport tags.
   const changes = new MutationObserver((records) => {
     if (
-      records.some((record) =>
-        [...record.addedNodes, ...record.removedNodes].some(
-          (node) =>
-            node instanceof HTMLMetaElement &&
-            node.name.toLowerCase() === "viewport",
-        ),
+      records.some(
+        (record) =>
+          record.type === 'attributes' ||
+          [...record.addedNodes, ...record.removedNodes].some(
+            (node) =>
+              node instanceof HTMLMetaElement &&
+              node.name.toLowerCase() === 'viewport',
+          ),
       )
     )
       ensureViewport();
