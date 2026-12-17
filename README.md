@@ -1,6 +1,6 @@
 # YouTube Studio for Mobile
 
-![Greasy Fork Downloads](https://img.shields.io/greasyfork/dt/611413?label=Greasy%20Fork) [![Build and release userscript](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml/badge.svg)](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml)
+[![Greasy Fork Downloads](https://img.shields.io/greasyfork/dt/611413?label=Greasy%20Fork)](https://greasyfork.org/scripts/611413) [![Build and release userscript](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml/badge.svg)](https://github.com/k-kozika/ytstudio-mobile/actions/workflows/build.yml)
 
 This userscript makes the web version of YouTube Studio easier to use on smartphones and in narrow desktop windows. The layout adapts to the window width. Touch controls also work on wider screens, including iPads in landscape mode.
 
