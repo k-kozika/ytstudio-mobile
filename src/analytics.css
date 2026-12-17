@@ -1,0 +1,331 @@
+/* Keep the graph coordinate system intact. Studio draws into the measured box. */
+:is(yta-line-chart-base,yta-bar-chart-base,yta-donut-chart-base,yta-realtime-chart,
+    yta-explore-scatterplot,yta-audience-online-chart,yta-explore-timeline,
+    yta-chart-with-player,yta-explore-chart-with-player) :is(canvas,svg) {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 1119px) {
+  html[data-ysm] :is(.ytaMetricPerformanceBarCard,yta-metric-performance-bar .card,
+    .ytaSnapshotTooltipSimpleText,.ytaSnapshotTooltipRangeTooltip,.ytaSnapshotTooltipRankingTooltip,
+    yta-comparison-hovercard .metric-container,yta-comparison-hovercard .line,
+    yta-snapshot-tooltip .simple-text,yta-snapshot-tooltip #range-tooltip,yta-snapshot-tooltip #ranking-tooltip) {
+    min-width: 0; max-width: calc(var(--ysm-width) - 32px);
+    box-sizing: border-box; overflow: auto; white-space: normal;
+  }
+  html[data-ysm] yta-screen :is(ytcp-primary-action-bar,ytcp-error-section,#tab-content-container,
+    .suggestion-chips-container,#group-editor-buttons,.tab-content,#right-side-bar,
+    yta-time-picker,yta-explore-entity-dropdown) {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] yta-screen :is(#tab-content-container,#tab-content-container > div,
+    .tab-content,.with-side-bar,#right-side-bar) { height: auto; }
+  html[data-ysm] yta-screen :is(.with-side-bar,#tab-content-container > div,.row-column,#top-section-row) {
+    flex-direction: column;
+  }
+  html[data-ysm] yta-screen :is(.half-column,#right-side-bar,.tab-content,#left-section,#right-section) {
+    width: 100%; flex: none; min-width: 0; padding-inline: 4px; box-sizing: border-box;
+  }
+  html[data-ysm] yta-screen :is(ytcp-primary-action-bar,.wrapper.ytcp-primary-action-bar,
+    #group-editor-buttons,.suggestion-chips-container) {
+    height: auto; flex-wrap: wrap; gap: 6px; --ytcp-primary-action-bar-height: auto;
+  }
+  html[data-ysm] yta-screen :is(.primary.ytcp-primary-action-bar,.secondary.ytcp-primary-action-bar) {
+    max-width: 100%; min-width: 0; flex-wrap: wrap;
+  }
+  html[data-ysm] yta-screen yta-time-picker { width: auto; }
+  html[data-ysm] yta-screen :is(ytcp-card,yta-key-metric-card,#card,.card,
+    .ytaVideoPublishedChartCard,.ytaVideoTrafficSourceCardCard,.text-section,.driver-item,
+    .video-player-container,#metric-dropdown,.empty-state-message) {
+    min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] :is(yta-key-metric-card,yta-screen) #key-metric-header,
+  html[data-ysm] yta-screen :is(.legend,.chips,.table-wrapper,.card-content) {
+    overflow-x: auto; max-width: 100%;
+  }
+  html[data-ysm] #key-metric-blocks.yta-key-metric-card { display: flex; width: max-content; min-width: 100%; }
+  html[data-ysm] yta-key-metric-block { min-width: 140px; flex: 1; }
+  html[data-ysm] yta-audience-retention-highlights-player-and-chart-v2 :is(#player-container,#chart) {
+    width: 100%; min-width: 0;
+  }
+  html[data-ysm] :is(yta-audience-retention-highlights-player-and-chart-v2,yta-chart-with-player,
+    yta-explore-chart-with-player) :is(.container,#container,.content) { flex-wrap: wrap; }
+  html[data-ysm] :is(yta-audience-retention-highlights-player-and-chart-v2,yta-chart-with-player,
+    yta-explore-chart-with-player) { flex-direction: column; min-width: 0; }
+  html[data-ysm] yta-explore-page :is(#page-container,#page-inner-container,.content-container,
+    .scrollable,#sticky,#warning-message,.report-header) {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-page #page-container { position: relative; }
+  html[data-ysm] yta-explore-page #sidebar-container:not([hide-sidebar]) {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 5;
+    width: min(300px, 90%); box-sizing: border-box; background: var(--ysm-bg); box-shadow: 0 4px 16px #0003;
+  }
+  html[data-ysm] yta-explore-page #sidebar-container[hide-sidebar] { visibility: hidden; }
+  html[data-ysm] yta-explore-page :is(header,.report-header,.toggle-and-export-buttons-area) {
+    height: auto; flex-wrap: wrap; padding-inline: 8px; gap: 4px;
+  }
+  html[data-ysm] yta-explore-page :is(.icon-buttons,.icon-buttons-enhanced) { position: static; margin-inline-start: auto; }
+  html[data-ysm] yta-explore-page :is(.report-title,.explore-page-title) {
+    font-size: 16px; white-space: normal; overflow-wrap: anywhere; min-width: 0;
+  }
+  html[data-ysm] yta-explore-page :is(.scrollable,.content-container) { overflow: auto; }
+  html[data-ysm] :is(yta-explore-table,yta-explore-ranking-table,yta-demographics-explore-table,
+    yta-explore-subscribers,yta-explore-filter-bar,yta-explore-latest-activity) {
+    max-width: 100%; min-width: 0; overflow: auto; overscroll-behavior-x: contain;
+  }
+  html[data-ysm] :is(yta-explore-table,yta-explore-ranking-table) .table { width: max-content; min-width: 100%; }
+  html[data-ysm] :is(yta-explore-page,yta-explore-dialog) .dimension-column {
+    width: clamp(108px,35vw,240px) !important; flex-basis: clamp(108px,35vw,240px) !important;
+    min-width: 0; white-space: normal; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(yta-explore-page, yta-explore-dialog) :is(.metric-column,.metric-column-wide) {
+    min-width: 108px; flex-shrink: 0;
+  }
+  html[data-ysm] :is(.YtaGroupEntityPickerLeftColumn,.YtaGroupEditorGroupNameContainer,
+    yta-explore-content-picker-dialog,yta-explore-comparison-picker-dialog) {
+    max-width: 100%; min-width: 0;
+  }
+
+  html[data-ysm] ytcp-browse-page.ytcpBrowsePageAnalyticsHub {
+    padding-inline: var(--ysm-gutter); box-sizing: border-box; min-width: 0;
+  }
+  html[data-ysm] .ytcpBrowsePageAnalyticsHub .ytcpItemSectionRendererContents
+    > yt-linear-layout-view-model .ytLinearLayoutContainer {
+    flex-wrap: wrap; gap: 4px; height: auto;
+  }
+  html[data-ysm] .ytcpBrowsePageAnalyticsHub .ytLinearLayoutContainer > div {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-page {
+    --explore-side-padding: 12px; min-width: 0; width: 100%; max-height: var(--ysm-room);
+  }
+  html[data-ysm] yta-explore-page :is(.report-title,.toggle-and-export-buttons-area,
+    .explore-page-title,#collapse-expand-icon) { margin: 0; padding-inline: 0; }
+  html[data-ysm] yta-explore-page .report-header {
+    padding-block: 6px; flex: none; align-items: center; justify-content: space-between;
+  }
+  html[data-ysm] yta-explore-page :is(.content-container,.scrollable,#scrollable-content-container,
+    .table-container,#page-container) { min-width: 0; min-height: 0; }
+  html[data-ysm] yta-explore-page .table-container { max-width: 100%; flex: none; }
+  html[data-ysm] yta-explore-page #chart-header-container {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding-inline: var(--ysm-gutter); position: static;
+  }
+  html[data-ysm] yta-explore-page #chart-header-container > .picker {
+    margin: 0; min-width: 0; padding-block: 6px; max-width: 100%; flex: 1 1 112px;
+  }
+  html[data-ysm] yta-explore-page #chart-header-container > .flex { display: none; }
+  html[data-ysm] yta-explore-page :is(yta-explore-timeline,yta-explore-demographics) .chart-container {
+    padding-top: clamp(146px,29vw,280px);
+  }
+  html[data-ysm] yta-explore-page yta-explore-timeline { padding-inline: 18px; flex: none; }
+  html[data-ysm] yta-explore-page .metric-column { padding-inline-start: 10px; }
+  html[data-ysm] yta-explore-page :is(#entity-row,.entity-container,.date-rows) {
+    padding-inline: 4px; min-width: 0; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-page #sidebar-container:not([hide-sidebar]) {
+    margin: 0; padding: 0 12px 12px; max-width: 100%; transition: none; overscroll-behavior: contain;
+  }
+  html[data-ysm] yta-explore-page #sidebar-container[hide-sidebar] {
+    max-width: 0; padding-inline: 0; transition: none;
+  }
+}
+@media (max-width: 639px) {
+  html[data-ysm] yta-explore-page header.yta-explore-page {
+    display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center;
+  }
+  html[data-ysm] yta-explore-page header .vertical-divider { display: none; }
+  /* Let the report selector occupy the title slot on phones. */
+  html[data-ysm] yta-explore-page header:has(.top-navigation) .explore-page-title {
+    position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+  }
+  html[data-ysm] yta-explore-page header :is(.top-navigation,#top-nav-trigger) {
+    grid-column: 2; grid-row: 1; height: auto; max-width: 100%; min-width: 0;
+  }
+  html[data-ysm] yta-explore-page #icon-buttons-right { grid-row: 1; grid-column: 3; }
+  html[data-ysm] yta-explore-page :is(.toggle-and-export-buttons-area,#toggle-and-export-buttons-area) {
+    max-width: 100%; padding: 0; margin-inline-start: auto;
+  }
+}
+.ysm-report-controls, .ysm-report-dismiss, .ysm-picker-header { display: none; }
+@media (max-width: 1119px) {
+  html[data-ysm] .ytcpBrowsePageAnalyticsHub .ytcpBrowsePageHubTabBarContainer {
+    margin-inline: 0; padding-inline: 0; max-width: 100%; overflow-x: auto;
+  }
+  html[data-ysm] yta-explore-page header #collapse-expand-icon {
+    margin: 0; padding: 0; width: 44px; height: 44px; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-page header #collapse-expand-icon yt-icon {
+    width: 24px; height: 24px;
+  }
+  html[data-ysm] .ysm-report-controls:not([hidden]) {
+    display: flex; flex: none; gap: 4px; padding: 4px 6px; border-bottom: 1px solid var(--ysm-line);
+  }
+  html[data-ysm] .ysm-report-controls button {
+    flex: 1 1 auto; max-width: 38%; min-width: 48px; min-height: 44px;
+    border: 1px solid var(--ysm-line); border-radius: 12px; background: var(--ysm-fill);
+    color: var(--ysm-ink); font: 500 14px/1.3 Roboto, Arial, sans-serif;
+    padding: 4px 6px; cursor: pointer; touch-action: manipulation;
+  }
+  html[data-ysm] .ysm-report-controls button span {
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-ysm] .ysm-report-controls button:is([data-active],[aria-expanded=true]) {
+    color: var(--ytcp-call-to-action, #3ea6ff); border-color: currentColor;
+  }
+  html[data-ysm] .ysm-report-controls button:focus-visible {
+    outline: 2px solid var(--ytcp-call-to-action, #3ea6ff); outline-offset: -2px;
+  }
+  html[data-ysm] #sidebar-container:not([hide-sidebar]) ~ .ysm-report-dismiss {
+    display: block; position: absolute; inset: 0; z-index: 4;
+    padding: 0; border: none; background: #0004; cursor: pointer;
+  }
+  html[data-ysm] yta-explore-sidebar :is(.controls,.column-picker) {
+    margin-top: 0; padding-block: 8px;
+  }
+  html[data-ysm] yta-explore-sidebar :is(.with-gap-above,.compare-to-label) { margin-top: 8px; }
+  html[data-ysm] yta-explore-sidebar :is(.compare-to-label,.remove-comparison-button) { margin-bottom: 8px; }
+  html[data-ysm] yta-explore-sidebar :is(.add-comparison-button,.remove-comparison-button),
+  html[data-ysm] yta-explore-sidebar :is(.add-comparison-button,.remove-comparison-button) button { min-height: 44px; }
+  html[data-ysm] yta-explore-sidebar :is(ytcp-chip-bar,.chip-and-bar,#text-input) {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-sidebar #text-input { min-height: 40px; font-size: 16px; }
+  html[data-ysm] #sidebar-container[data-ysm-section=filter] yta-explore-sidebar > div {
+    display: flex; flex-direction: column;
+  }
+  html[data-ysm] #sidebar-container[data-ysm-section=filter] .column-picker:has(#main-filter-bar) {
+    order: -1;
+  }
+  /* Keep Studio's modal stack, including its outside-click and focus
+     handling. A shadow on each surface also dims a parent picker when
+     Studio reuses a single transparent backdrop for nested dialogs. */
+  html[data-ysm] :is(yta-explore-column-picker-dialog,yta-explore-mega-metric-menu,yta-explore-entity-picker,
+    yta-explore-content-picker-dialog,yta-explore-comparison-picker-dialog,
+    yta-explore-grouped-multiselection-dialog-content, ytcp-text-menu.yta-time-picker,
+    ytcp-text-menu.yta-explore-page) tp-yt-paper-dialog#dialog,
+  html[data-ysm] body:has(yta-explore-page #sidebar-container:not([hide-sidebar]))
+    :is(ytcp-text-menu.ytcp-filter-bar,ytcp-filter-dialog) tp-yt-paper-dialog#dialog {
+    --ysm-offset: var(--ysm-picker-gap, 6px);
+    --ysm-bottom: var(--ysm-picker-gap, 6px);
+    --ysm-picker-room: calc(var(--ysm-room) - var(--ysm-offset) - var(--ysm-bottom));
+    position: fixed !important;
+    inset: calc(var(--ysm-top,0px) + env(safe-area-inset-top) + var(--ysm-offset))
+      env(safe-area-inset-right)
+      calc(100% - var(--ysm-top,0px) - var(--ysm-height) + env(safe-area-inset-bottom) + var(--ysm-bottom))
+      env(safe-area-inset-left) !important;
+    margin: auto !important; padding-inline: 0;
+    width: min(var(--ysm-picker-width, 480px), var(--ysm-width) - var(--ysm-picker-gutter, 16px)) !important;
+    max-width: var(--ysm-width) !important; min-width: 0 !important;
+    height: var(--ysm-picker-size, fit-content) !important;
+    max-height: var(--ysm-picker-room) !important;
+    box-sizing: border-box; overscroll-behavior: contain;
+    box-shadow: 0 12px 36px #0004, 0 0 0 100vmax rgb(0 0 0 / 58%);
+  }
+  /* Searching can reduce hundreds of options to none. Keep the search
+     box and Apply where they were, even with the keyboard on screen. */
+  html[data-ysm] :is(yta-explore-column-picker-dialog,yta-explore-mega-metric-menu) tp-yt-paper-dialog#dialog {
+    --ysm-picker-size: min(720px, var(--ysm-picker-room));
+    --ysm-picker-width: 520px;
+    overflow: hidden;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog #close-button {
+    box-sizing: border-box; width: 44px; height: 44px; margin: 2px 6px;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog #close-button yt-icon {
+    width: 24px; height: 24px;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog #search-bar {
+    position: sticky; top: 0; z-index: 1; background: var(--ysm-bg);
+    margin: 8px 12px; box-shadow: 0 0 0 8px var(--ysm-bg);
+  }
+  html[data-ysm] yta-explore-column-picker-dialog .footer.ytcp-dialog:has(ytcp-button,button) {
+    border-top: 1px solid var(--ysm-line);
+  }
+  html[data-ysm] yta-explore-column-picker-dialog .footer.ytcp-dialog:not(:has(ytcp-button,button)) {
+    display: none;
+  }
+  /* Older table and chart pickers lay out the metric groups in columns. */
+  html[data-ysm] yta-explore-mega-metric-menu #dialog-content {
+    display: block; padding: 0 12px; margin: 0; overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100% - 52px); box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-mega-metric-menu #dialog-content > .column {
+    max-width: none; padding: 0;
+  }
+  html[data-ysm] yta-explore-mega-metric-menu .metric-group-title { padding-block: 12px 6px; }
+  html[data-ysm] yta-explore-mega-metric-menu .metric-title {
+    min-height: 44px; font-size: 14px; white-space: normal; overflow-wrap: anywhere;
+  }
+  html[data-ysm] tp-yt-paper-dialog#dialog > .ysm-picker-header {
+    display: flex; align-items: center; justify-content: space-between; flex: none;
+    margin: 0; height: 52px; box-sizing: border-box; padding: 0 6px 0 20px;
+    font: 500 16px/1.4 Roboto,Arial,sans-serif; border-bottom: 1px solid var(--ysm-line);
+  }
+  html[data-ysm] .ysm-picker-header button {
+    font: 26px/1 Arial,sans-serif; background: transparent; color: var(--ysm-ink);
+    border: none; width: 44px; height: 44px; cursor: pointer; touch-action: manipulation;
+  }
+  html[data-ysm] yta-explore-entity-picker :is(.content.ytcp-dialog,[slot=content]) {
+    min-height: 0; display: flex; flex-direction: column;
+  }
+  html[data-ysm] yta-explore-entity-picker #content { min-height: 0; }
+  html[data-ysm] yta-explore-entity-picker #table { overscroll-behavior: contain; }
+  html[data-ysm] #top-nav-menu .content.ytcp-text-menu {
+    min-height: 0; overscroll-behavior: contain;
+  }
+  /* Filter suggestions belong to a live input outside the menu. */
+  html[data-ysm] body:has(yta-explore-page #sidebar-container:not([hide-sidebar]))
+    ytcp-text-menu.ytcp-filter-bar tp-yt-paper-dialog#dialog {
+    --ysm-offset: max(6px, var(--ysm-filter-before, 0px) - env(safe-area-inset-top));
+    --ysm-bottom: max(6px, var(--ysm-filter-after, 0px) - env(safe-area-inset-bottom));
+    bottom: auto !important; margin-block: 0 !important; box-shadow: 0 4px 16px #0004;
+  }
+  html[data-ysm] body:has(yta-explore-page #sidebar-container:not([hide-sidebar]))
+    ytcp-filter-dialog ytcp-checkbox-group { --ytcp-checkbox-group-row-height: 44px; }
+  html[data-ysm] body:has(yta-explore-page #sidebar-container:not([hide-sidebar]))
+    ytcp-filter-dialog .controls :is(ytcp-button, button) { min-height: 44px; }
+  html[data-ysm] :is(ytcp-text-menu.yta-time-picker,ytcp-text-menu.yta-explore-page),
+  html[data-ysm] body:has(yta-explore-page #sidebar-container:not([hide-sidebar])) ytcp-text-menu.ytcp-filter-bar {
+    --text-menu-item-height: 44px; --text-menu-item-padding: 0 16px;
+    --text-menu-vertical-padding: 4px;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog .content.ytcp-dialog {
+    flex: 1 1 auto; min-height: 0; overflow: hidden;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog #content,
+  html[data-ysm] yta-explore-comparison-picker-dialog .content.ytcp-dialog {
+    min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog #content {
+    max-height: none; scroll-padding-block-start: 56px; scrollbar-gutter: stable;
+  }
+  html[data-ysm] yta-explore-comparison-picker-dialog .content.ytcp-dialog > [slot=content] {
+    flex: none; padding-inline: 12px;
+  }
+  html[data-ysm] :is(yta-explore-comparison-picker-dialog,yta-explore-column-picker-dialog)
+    .footer.ytcp-dialog { padding: 6px 10px; min-width: 0; flex: none; }
+  html[data-ysm] :is(yta-explore-comparison-picker-dialog,yta-explore-column-picker-dialog)
+    .footer.ytcp-dialog > [slot] { margin: 0; min-width: 0; }
+  html[data-ysm] :is(yta-explore-comparison-picker-dialog,yta-explore-column-picker-dialog)
+    .footer.ytcp-dialog :is(ytcp-button, button) { min-height: 44px; }
+  html[data-ysm] yta-explore-comparison-picker-dialog .footer.ytcp-dialog { justify-content: flex-end; }
+  html[data-ysm] yta-explore-column-picker-dialog :is(#apply-button,#deselect-all-button) {
+    width: auto; margin: 0;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog :is(.multi-selection-option-row,.listbox-option,.picker-header) {
+    min-height: 44px; padding-inline: 12px; align-items: center;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog ytcp-checkbox-lit.picker-text {
+    width: 100%; min-height: 44px; box-sizing: border-box;
+  }
+  html[data-ysm] yta-explore-column-picker-dialog :is(.label,.picker-text) {
+    white-space: normal; overflow-wrap: anywhere; min-width: 0;
+  }
+}
+@media (max-width: 639px) {
+  html[data-ysm] :is(yta-explore-column-picker-dialog,yta-explore-mega-metric-menu) tp-yt-paper-dialog#dialog {
+    --ysm-picker-gap: 0px; --ysm-picker-gutter: 0px; --ysm-picker-width: var(--ysm-width);
+    --ysm-picker-size: var(--ysm-room); border-radius: 0 !important;
+  }
+}

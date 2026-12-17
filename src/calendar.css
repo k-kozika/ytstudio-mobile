@@ -1,0 +1,55 @@
+/* The date picker is hosted in a separate popup. fit() aligns to the
+   date field and may leave less than a week of space below that field.
+   Keep Studio's 36px row height for its month scroll calculation. */
+@media (max-width: 1023px), (max-height: 540px) {
+  html[data-ysm] :is(ytcp-visibility-scheduler,ytcp-video-visibility-select,
+    #schedule-container.ytcp-video-visibility-select,.scheduled-info-container-schedule,
+    .ytcpVideoAvailabilityDialogScheduledVisibilityDropdownTrigger) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; margin-inline: 0; flex-wrap: wrap;
+  }
+  html[data-ysm] .scheduled-info-container-schedule.ytcp-visibility-scheduler > * {
+    margin-inline: 0; max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  html[data-ysm] ytcp-visibility-scheduler .scheduled-info-container-schedule { gap: 8px; }
+  html[data-ysm] :is(ytcp-date-picker,ytcp-dialog-date-period-picker) > tp-yt-paper-dialog#dialog {
+    position: fixed !important;
+    inset: calc(var(--ysm-top,0px) + env(safe-area-inset-top)) env(safe-area-inset-right) auto env(safe-area-inset-left) !important;
+    top: calc(var(--ysm-top,0px) + env(safe-area-inset-top) + max(4px, (var(--ysm-room) - var(--ysm-picker-height)) / 2)) !important;
+    margin: 0 auto !important; box-sizing: border-box;
+    --ysm-picker-height: 360px;
+    width: min(288px, var(--ysm-width) - 8px) !important;
+    height: min(var(--ysm-picker-height), var(--ysm-room) - 8px) !important;
+    min-height: 0 !important; max-height: calc(var(--ysm-room) - 8px) !important;
+    max-width: calc(var(--ysm-width) - 8px) !important;
+    padding: 0; overflow: hidden;
+  }
+  html[data-ysm] ytcp-dialog-date-period-picker > tp-yt-paper-dialog#dialog.ytcp-dialog-date-period-picker { --ysm-picker-height: 476px; }
+  html[data-ysm] :is(ytcp-date-picker,ytcp-date-period-picker) #control-area {
+    flex: none; box-sizing: border-box; margin: 0; padding-inline: 8px;
+  }
+  html[data-ysm] ytcp-date-picker :is(form,tp-yt-paper-input) { min-width: 0; max-width: 100%; }
+  html[data-ysm] ytcp-scrollable-calendar#calendar {
+    min-height: 0; flex: 1 1 0; justify-content: center;
+    --day-cell-width: min(36px, (var(--ysm-width) - 36px) / 7);
+  }
+  html[data-ysm] ytcp-scrollable-calendar #calendar-main {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+  }
+
+  html[data-ysm] ytcp-video-visibility-edit-popup #dialog.ytcp-video-visibility-edit-popup {
+    inset: calc(var(--ysm-top, 0px) + env(safe-area-inset-top) + 4px) 0 auto !important;
+    margin: 0 auto !important; width: min(508px,var(--ysm-width) - 8px) !important;
+    max-height: calc(var(--ysm-room) - 8px) !important; overflow-y: auto;
+  }
+  html[data-ysm] ytcp-video-visibility-edit-popup .button-area {
+    position: sticky; bottom: 0; background: var(--ysm-bg); flex-wrap: wrap;
+  }
+  html[data-ysm] ytcp-video-visibility-edit-popup ytcp-video-visibility-select { padding: 12px; }
+  html[data-ysm] ytcp-video-visibility-select :is(#first-container,#second-container) {
+    padding-inline: 10px; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] ytcp-datetime-picker .scheduled-info-container { flex-wrap: wrap; gap: 8px; }
+  html[data-ysm] ytcp-datetime-picker .scheduled-info-container > * {
+    margin: 0; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+}

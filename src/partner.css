@@ -1,0 +1,127 @@
+/* Extra dialogs are gated by channel permissions and program enrollment. */
+@media (max-width: 1279px) {
+  html[data-ysm] :is(.ytfbDashboardComponentFullWidthRow,.full-width-row.ytfb-dashboard,
+      .ytfbDashboardComponentColumn1,.column-1.ytfb-dashboard,.column-1.ytfb-section,
+      .ytfbBcxBrandDealRowHost,ytfb-bcx-brand-deal-row,.ytcpYtfbBcxOfferOpenCallDealCardCard,
+      .ytcpYtfbBcxOfferStatusCardCard,.ytcpYtfbBcxOfferOutreachDealCardCard,
+      .ytcpYtfbBcxOfferOutreachResponseCardCard,.ytfbBrandInfoExpansionPanelPanel,
+      .card.ytfb-bcx-offer-outreach-deal-card,.card.ytfb-bcx-offer-outreach-response-card,
+      .card.ytfb-bcx-offer-status-card,.content.ytfb-bcx-offer-outreach-page,
+      .panel.ytfb-brand-info-expansion-panel,.ytfbBcxOnboardingAnalyticsBcxAnalytics,
+      .ytfbBcxOnboardingCreatorCardsCreatorCards,.ytfbBcxOnboardingHelpOnboardingHelp,
+      .ytcpYtfbBcxOnboardingHowItWorksBcxFaq,.ytfbBcxOnboardingSignupSignupPage,
+      #bcx-analytics.ytfb-bcx-onboarding-analytics,.creator-cards.ytfb-bcx-onboarding-creator-cards,
+      .onboarding-help.ytfb-bcx-onboarding-help,#bcx-faq.ytfb-bcx-onboarding-how-it-works,
+      .getStartedTitle.ytfb-bcx-onboarding-page,.signup-page.ytfb-bcx-onboarding-signup,
+      .ytcpIntroCardComponentDetails,.details.ytfb-intro-card,.ytfbContactEmailsInputEmailInput,
+      .ytfbContactEmailsInputEmailInputDisabled,.ytfbContactEmailsSectionHost,
+      .ytfbContactEmailsDialogAlertBanner,.ytfbOnboardingSetupDialogAlertBanner) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(.ytshoppingChannelSectionHost,ytshopping-affiliate-program,.ytshoppingProductPickerSearchResults,
+      .ytshoppingAffiliateHubProductHost,.ytshoppingMerchantDetailsDetailsContainer,
+      .ytshoppingMerchantEventDetailsDetails,.ytshoppingAffiliateOnboardingIntroHost,
+      .ytcpShoppingSellersListSearchBar,.drop-countdown.ytshopping-product-drop-onboarding-dialog,
+      .product-selection.ytshopping-product-promoter,.faq-container.ytshopping-affiliate-program,
+      .affiliate-program-welcome-card.ytshopping-affiliate-program-welcome) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; flex-wrap: wrap;
+  }
+  html[data-ysm] :is(.ytshoppingMerchantEventSectionInvitesGrid,.ytshoppingTargetedEventsSectionItemsList) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr));
+  }
+
+  /* CMS uses immersive containers in addition to ytcp-dialog. */
+  html[data-ysm] :is(ytcms-compare-metadata-immersive,ytcms-package-immersive,ytcms-immersive-launcher)
+      ytcp-modal-dialog .ytcp-modal-dialog[style-target=immersive-container],
+  html[data-ysm] :is(.main.ytcms-content-owner-dashboard,.ytpmContentSectionPrimaryActionBar,
+      ytcp-primary-action-bar.ytpm-content-section,.ytcmsClaimIssueHistoryClaimHistoryContainerSideBySide,
+      .other-claims.ytcms-claim-issue-other-claims,.ytcmsClaimIssueClaimInfoVideoDetailsContainer,
+      .video-details-container.ytcms-claim-issue-claim-info,.page-left.ytcms-claim-issue-section[left-expanded],
+      .player-right.ytcms-claimed-video-player-info-container,.policy-editor-container.ytcms-policy-editor,
+      ytcms-asset-history-detail,.events-container.ytcms-asset-history-detail,
+      .asset-editor-container.ytcms-asset-metadata-detail,.reference-diff.ytcms-asset-reference-diff,
+      .ytcmsAssetReferenceDiffReferenceDiff,.ytcmsSoundRecordingSuggestionRowComparisonTop,
+      .ytcmsRejectPotentialEmbedsDialogHost,.ytcmsPackageImmersiveHeaderEditTitleInput,
+      #edit-title-input.ytcms-package-immersive-header,ytcms-invalid-reference-container,
+      #video-player.ytcp-video-player-dialog) {
+    min-width: 0 !important; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; overflow: auto;
+  }
+  html[data-ysm] :is(ytcms-claim-issue-section,ytcms-reference-detail,ytcms-invalid-reference-detail,
+      ytcms-role-setting-dialog,ytcms-video-rights-management-settings)
+      :is(.player-container,.claimed-video-container,#name-input,ytcp-form-select,ytcms-policy-preview-panel) {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+}
+
+@media (max-width: 1119px) {
+  html[data-ysm] :is(ytpp-self-certification-questionnaire,ytpp-self-certification-feedback-dialog)
+      :is(.notifications,.notification-left,.notification-right,.accuracy-notification,.questions,
+        ytcp-expansion-panel,ytpp-self-certification-question,ytpp-self-certification-predictor,ytcp-introduction-guidance),
+  html[data-ysm] :is(.url-input-container.ytpp-urls-blocking-settings,.main.ytpp-signup-step,
+      .ytppFeatureMarketplaceRecommendedBenefitsContainer,.ytppRecommendedBenefitCardHost,
+      .ytppShortsEligibilityTrackerInfoCard,.ytppFeaturePromoPagePromoDescriptionContent,
+      .ytppIncentiveFundDetailDialogIllustration,.ytppSignupRejectionReasonReasonContainer,
+      .info-container.ytpp-ad-options-preview,.ytMiniAppAdsManageSettingCardCard,
+      .ytspAnnouncementVideoExpansionPanelContent,.ytspIncentivesDialogStepDescription,
+      .ytspIncentivesDialogErrorStateDescription,.step-description.ytsp-incentives-dialog,
+      .error-state-description.ytsp-incentives-dialog,.card-text.ytpdg-dashboard-freemium-hype,
+      #dashboard.ytdn-section,#left-column.ytdn-video-picker,
+      #introduction.ytdn-nonprofit-proposal-dialog,#notification-container.ytdn-nonprofit-proposal-dialog),
+  html[data-ysm] :is(ytpp-watch-page-ads-section,ytpfl-section,ytpp-shorts-feed-ads-section,
+      ytpp-signup-video-appeal-dialog,ytpp-signup-rejected,ytpp-signup-step,ytfb-bcx-onboarding-signup)
+      :is(ytcp-card,#main-container,#title-section,.double-column,.video-container,iframe,[slot=image]) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; flex-wrap: wrap;
+  }
+  html[data-ysm] :is(.ytsbGeoTargetingRadioGroup,.ytsbInputIntegrationDetailHost,
+      .ytsbInputIntegrationDetailNameInputContainer,.ytsbInputIntegrationDetailDatePickersContainer,
+      .ytsbVideoSelectedHost,.ytsbPreviewDialogMetadataWidget,.ytsbReviewStepColumnsContainer,
+      .ytsbReviewStepInfoSection,.ytsbReviewStepIntegrationTitle,.ytsbSuccessDialogHost,
+      .ytsbVideoSelectionStepParagraph,.ytsbVideoSelectionStepSpacer,.ytsbVideoSelectionStepRightColumn,
+      .ytsbEditSegmentBreakDialogNoticeDialog,.ytsbViewDetailsDialogHost) {
+    max-width: 100%; min-width: 0; box-sizing: border-box; flex-wrap: wrap; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(ytpp-self-certification-questionnaire,ytpp-signup-step,ytpp-signup-rejected,
+      ytpp-monetization-stream-intro-dialog,ytsp-offer-dialog,ytsp-tier-dialog,ytsp-community-dialog)
+      :is(.questions,.main,.double-column,.content,.tier-header,#introduction-videos,.accuracy-notification) {
+    flex-direction: column; gap: 12px;
+  }
+  html[data-ysm] :is(ytsp-community-dialog .ytcp-introduction-guidance-slot-list > li,
+      ytsp-offer-dialog .video-element,ytsp-offer-dialog #step-detail li) {
+    width: 100%; margin-inline: 0; padding-inline: var(--ysm-gutter); box-sizing: border-box;
+  }
+  html[data-ysm] :is(ytve-face-selection-dialog,ytgn-editor-dialog,ytcp-permissions-migration-dialog,
+      ytmus-creation-usage-terms-dialog,ytpp-signup-contract-dialog,ytpp-monetization-stream-intro-dialog,
+      ytsp-tier-dialog,ytsp-offer-dialog,ytsp-community-dialog,ytsp-sign-dialog,ytpdg-transactions-dialog)
+      :is([slot=content],.dialog-content,.illustration-container,#migration-points,
+        #loading-state,ytcp-still-cells,.checkboxes,.country) {
+    min-width: 0; max-width: 100%; min-height: 0; box-sizing: border-box;
+    overflow: auto; padding-inline: var(--ysm-gutter); overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(ytve-face-selection-dialog,ytcp-permissions-migration-dialog,
+      ytmus-creation-usage-terms-dialog,ytpp-signup-contract-dialog,ytsp-tier-dialog,ytsp-offer-dialog)
+      :is(.header,.primary-header,.buttons,.footer,[slot=secondary-footer]) {
+    height: auto; flex-wrap: wrap; min-width: 0;
+  }
+  html[data-ysm] ytpdg-transactions-dialog :is(table,th,.description) { padding-inline: 8px; }
+
+  /* Safety training and account recovery use their own guided flows. */
+  html[data-ysm] :is(yttou-dialog,yttou-ato-cleanup-dialog,yttou-ato-cleanup-guided-flow-submit-step,
+      yttou-ato-cleanup-summary-table,yttou-ato-preview-cleanup-plan-table,
+      yttou-ato-review-suspicious-activities-row,yttou-ato-review-suspicious-activities-table,
+      .yttouPolicyTrainingEndPageWhatNextContainer,.yttouPreTrainingMaterialParagraphWrapper,
+      .yttouPreTrainingMaterialPlayerContainer,.question-container.yttou-policy-training-question-renderer,
+      .what-next-container.yttou-policy-training-end-page,.player-container.yttou-pre-training-material,
+      .side-content-video.yttou-pre-training-material,.container.yttou-playlist-entity-block,
+      .violative-content-post.yttou-post-entity-block,.violative-content.yttou-thumbnail-entity-block,
+      .columns-url.yttou-url-entity-block,.violative-content.yttou-video-entity-block,
+      .column-left.yttou-guided-resolution-feedback-step2-for-channel,
+      .info.yttou-guided-resolution-feedback-step2-for-channel,.violative-content.yttou-guided-resolution-review-step,
+      .violative-content-post.yttou-guided-resolution-review-step,.cell-content.yttou-strike-help-info,
+      .cell-content.yttou-strike-status,.body.yttou-strike-interstitial,.body-wide.yttou-strike-interstitial,
+      .body-lean.yttou-strike-interstitial,.body.ytcr-interstitial-dialog,.body.ytcp-2sv-interstitial) {
+    max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; flex-wrap: wrap;
+  }
+  html[data-ysm] yttou-pre-training-material { --paragraph-wrapper-min-width: 0px; }
+  html[data-ysm] :is(yttou-ato-cleanup-summary-table,yttou-ato-preview-cleanup-plan-table,
+      yttou-ato-review-suspicious-activities-table) { overflow: auto; }
+}

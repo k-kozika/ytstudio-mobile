@@ -1,0 +1,145 @@
+@media (max-width: 1119px) {
+  /* The restriction tooltip opens the overview, which can open a second
+     dialog for an individual match. Keep each dialog's own scroll area. */
+  html[data-ysm] .ytcpVideoNoticesTooltipBodyHost {
+    max-width: min(360px,var(--ysm-width) - 16px);
+    max-height: calc(var(--ysm-room) - 16px); overflow-y: auto; overflow-wrap: anywhere;
+  }
+  html[data-ysm] .ytcpVideoNoticesTooltipBodyActionButtonsContainer { flex-wrap: wrap; }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      tp-yt-paper-dialog#dialog.ytcp-dialog {
+    position: fixed !important; box-sizing: border-box;
+    inset: calc(var(--ysm-top,0px) + env(safe-area-inset-top)) env(safe-area-inset-right)
+      calc(100% - var(--ysm-top,0px) - var(--ysm-height) + env(safe-area-inset-bottom))
+      env(safe-area-inset-left) !important;
+    margin: auto !important; padding: 0; width: min(848px,var(--ysm-width) - 24px) !important;
+    max-width: calc(var(--ysm-width) - 24px) !important; min-width: 0 !important;
+    height: fit-content !important; min-height: 0 !important;
+    max-height: min(700px,var(--ysm-room) - 24px) !important;
+    overflow: hidden;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .header-content.ytcp-dialog {
+    display: flex; flex-wrap: nowrap; align-items: center; padding: 8px 6px 8px 14px;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .header-content.ytcp-dialog > .title[slot=primary-header] {
+    flex: 1; min-width: 0; margin: 0; white-space: normal;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .title[slot=primary-header] > * { min-width: 0; max-width: 100%; }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .header-content.ytcp-dialog > .title[slot=primary-header] h1 {
+    font-size: 17px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .header-content.ytcp-dialog > [slot=secondary-header] {
+    flex: none; align-items: center; margin: 0; height: 44px;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      [slot=secondary-header] :is(ytcp-icon-button,ytcp-send-feedback-button) {
+    margin: 0; box-sizing: border-box; height: 44px; width: 44px;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .content.ytcp-dialog {
+    min-width: 0; min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-content-details-dialog,ytcr-video-actions-dialog)
+      .content.ytcp-dialog > [slot=content]:not([no-padding]) {
+    flex: none; margin: 0; padding: 12px var(--ysm-gutter); min-width: 0;
+    box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(ytcr-video-home-dialog,ytcr-video-actions-dialog)
+      .footer.ytcp-dialog > [slot=secondary-footer] {
+    flex-wrap: wrap; gap: 6px; margin: 8px 12px;
+  }
+
+  /* The overview also appears as a standalone page. Replace the 812px
+     desktop column headings and their cells together. */
+  html[data-ysm] ytcr-video-home-section {
+    min-width: 0; margin: 0; padding-inline: var(--ysm-gutter); box-sizing: border-box;
+  }
+  html[data-ysm] ytcr-video-home-dialog ytcr-video-home-section { padding: 0; }
+  html[data-ysm] ytcr-video-home-section :is(.summary-section,.action-buttons) {
+    gap: 8px; flex-wrap: wrap; height: auto;
+  }
+  html[data-ysm] ytcr-video-home-section :is(.thumbnail-section,ytcr-impact-summary,.table-cell,
+      .content-table,ytcr-video-content-list,ytcr-video-content-list-row) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytcr-video-home-section ytcr-impact-summary { flex: 1 1 320px; }
+  html[data-ysm] ytcr-video-home-section .content-table { margin-top: 16px; }
+  html[data-ysm] ytcr-video-home-section :where(.ytcrVideoContentListTableHeader,.table-header,ytcr-video-content-list-row) {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr);
+    gap: 10px; height: auto; align-items: center;
+  }
+  html[data-ysm] ytcr-video-home-section :is(.ytcrVideoContentListColumnHeader,.table-cell.ytcr-video-content-list-row) {
+    min-width: 0; padding-inline: 0; flex-wrap: wrap; gap: 8px;
+  }
+  html[data-ysm] ytcr-video-content-list-row { padding: 12px 0; }
+  html[data-ysm] ytcr-video-content-list-row .title-text.ytcr-video-content-list-row { white-space: normal; }
+  html[data-ysm] :is(ytcr-video-home-section,ytcr-video-content-details-dialog)
+      .ytcrImpactBucketContainer { grid-template-columns: auto minmax(0,1fr); column-gap: 8px; }
+
+  /* A literal 512px player and the minimum intrinsic size of the metadata
+     otherwise force the whole grid, including the actions, off screen. */
+  html[data-ysm] ytcr-video-content-details-dialog .content.ytcr-video-content-details-dialog {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    grid-template-areas: "video-preview video-metadata" "impact-list impact-list" "actions actions";
+    gap: 12px;
+  }
+  html[data-ysm] ytcr-video-content-details-dialog .content > section {
+    box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytcr-video-content-details-dialog .video-preview {
+    --ytcr-video-content-preview-player-width: 100%;
+    --ytcr-video-content-preview-player-height: auto;
+  }
+  html[data-ysm] ytcr-video-content-details-dialog .preview-container {
+    aspect-ratio: 16/9; width: 100%; height: auto; min-height: 0;
+  }
+  html[data-ysm] ytcr-video-content-details-dialog :is(.actions,.impact-list) {
+    padding: 12px; flex-wrap: wrap; gap: 10px;
+  }
+  html[data-ysm] ytcr-video-content-details-dialog .actions-text { flex: 1 1 260px; min-width: 0; }
+  html[data-ysm] ytcr-video-content-details-dialog dt { margin-top: 8px; }
+  html[data-ysm] ytcr-video-content-details-dialog .content-found-in a {
+    display: inline-flex; align-items: center; min-height: 36px;
+  }
+  html[data-ysm] ytcr-video-actions-dialog .action-card-container {
+    box-sizing: border-box; padding: 12px; margin: 6px 0; white-space: normal; overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytcr-video-actions-dialog .action-header { flex-wrap: wrap; }
+  html[data-ysm] ytcr-video-actions-dialog .action-description { margin-inline-start: 0; }
+}
+@media (max-width: 679px) {
+  html[data-ysm] ytcr-video-content-details-dialog .content.ytcr-video-content-details-dialog {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "video-preview" "video-metadata" "impact-list" "actions";
+  }
+  html[data-ysm] ytcr-video-home-section .thumbnail-section {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+  }
+  html[data-ysm] ytcr-video-home-section .thumbnail-section .thumbnail-container.ytcr-video-home-section {
+    width: 32%; height: auto; aspect-ratio: 16/9;
+  }
+  html[data-ysm] ytcr-video-home-section .thumbnail-section .thumbnail-text.ytcr-video-home-section {
+    margin-top: 0; min-width: 0;
+  }
+  html[data-ysm] ytcr-video-home-section :is(.ytcrVideoContentListTableHeader,.table-header) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  html[data-ysm] ytcr-video-home-section ytcr-video-content-list-row {
+    grid-template-columns: minmax(0,1fr) minmax(74px,28%); gap: 8px;
+  }
+  html[data-ysm] ytcr-video-content-list-row .content-impact { grid-column: 1 / -1; }
+}
+@media (max-width: 419px) {
+  html[data-ysm] ytcr-video-content-preview ytcp-video-player-controls {
+    --ytcp-video-player-controls-compact-margin: 2px;
+  }
+  html[data-ysm] ytcr-video-content-preview .right-button { margin-right: 2px; }
+  html[data-ysm] ytcr-video-content-preview ytcp-video-player-timestamp {
+    min-width: 0; overflow: hidden; white-space: nowrap; font-size: 12px; margin-left: 2px;
+  }
+}

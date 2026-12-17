@@ -1,0 +1,155 @@
+/* Keep the dismissal controls outside the scrolling result areas. */
+@media (max-width: 1023px) {
+  html[data-ysm] :is(.ytcpVideoPickDialogInnerDialog,.ytcpPlaylistPickDialogInnerDialog,
+      #inner-dialog.ytcp-video-pick-dialog,#inner-dialog.ytcp-playlist-pick-dialog,
+      #inner-dialog.ytve-link-icon-pick-dialog,#inner-dialog.ytve-channel-pick-dialog,
+      #inner-dialog.ytve-link-pick-dialog) {
+    max-width: min(100%,var(--ysm-width)) !important; min-width: 0; min-height: 0;
+    max-height: var(--ysm-room); box-sizing: border-box; margin-inline: 0;
+  }
+  html[data-ysm] :is(ytcp-video-pick-dialog,ytcp-playlist-pick-dialog,ytve-link-icon-pick-dialog,
+      ytve-channel-pick-dialog,ytve-link-pick-dialog,ytve-face-selection-dialog)
+      :is(.header,.header-left,.footer,.upload-content,.section-title-container) {
+    flex-wrap: wrap; height: auto; min-width: 0; gap: 4px;
+  }
+  html[data-ysm] :is(ytcp-video-pick-dialog,ytcp-playlist-pick-dialog,ytve-link-icon-pick-dialog,
+      ytve-channel-pick-dialog,ytve-link-pick-dialog,ytve-face-selection-dialog)
+      :is(.suggestions,.upload,.cards,#section-title-input-container,.title,ytcp-playlist-picker,ytcp-video-picker) {
+    max-width: 100%; min-width: 0; min-height: 0; box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytve-link-icon-pick-dialog :is(.suggestions,.upload) {
+    padding: var(--ysm-gutter); overflow: auto;
+  }
+  html[data-ysm] ytve-link-icon-pick-dialog .cards {
+    margin: 0; gap: 10px; width: 100%; min-width: 0;
+  }
+  html[data-ysm] ytve-link-icon-pick-dialog .card.grid { margin: 0; }
+  html[data-ysm] :is(ytcp-scoped-multiselection-dialog-content,ytcp-multiselection-dialog-content,
+      ytcp-hashtag-suggestion,.ytcpVideoPickDialogSectionTitleInputContainer,
+      .ytcpCommentRendererModerationReasonTooltipContent,.moderation-reason-tooltip-content.ytcp-comment,
+      .ytcpMiniAppCommentModerationSettingsLeftWrapper) {
+    min-width: 0; max-width: min(100%,var(--ysm-width)); box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytcp-filter-dialog .contents {
+    min-width: 0; max-width: 100%; min-height: 0; overflow: auto;
+  }
+  html[data-ysm] .ytcpMiniAppCommentModerationSettingsHost { flex-direction: column; }
+  html[data-ysm] :is(.ytcpCreatorExperimentCreateDialogDialogBody,
+      .ytcpCreatorExperimentCreateDialogExperimentOption,.ytcpCreatorExperimentCreateDialogPreselectCard) {
+    flex-direction: column; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] .ytcpCreatorExperimentCreateDialogDialogBody { min-height: 0; overflow-y: auto; }
+  html[data-ysm] :is(.ytcpCreatorExperimentCreateDialogDialogContent,
+      .ytcpCreatorExperimentCreateDialogSidePanel,.ytcpCreatorExperimentCreateDialogPreselectContainer) {
+    flex: none; min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
+    padding: var(--ysm-gutter); max-height: none; overflow: visible;
+  }
+  html[data-ysm] :is(.ytcpCreatorExperimentCreateDialogTitleSection,.ytcpCreatorExperimentCreateDialogTitleField,
+      .ytcpCreatorExperimentCreateDialogThumbnailSection,.ytcpCreatorExperimentCreateDialogExperimentOptions,
+      .ytcpCreatorExperimentCreateDialogTooltip) {
+    min-width: 0; max-width: 100%; box-sizing: border-box; flex-wrap: wrap;
+  }
+  html[data-ysm] .ytcpCreatorExperimentCreateDialogThumbnailUploader {
+    --ytcp-still-cell-width: min(267px,100%); --ytcp-still-cell-height: min(150px,44vw);
+  }
+  html[data-ysm] :is(ytcp-engagement-panel-section-list-renderer,.ytcpEngagementPanelSectionListRendererHost)
+      :is(.survey-wrapper,.survey-header,.survey-content,.ytcpEngagementPanelSectionListRendererSurveyWrapper,
+      .ytcpEngagementPanelSectionListRendererSurveyHeader,.ytcpEngagementPanelSectionListRendererSurveyContent),
+  html[data-ysm] :is(ytcp-engagement-panel-section-list-renderer,.ytcpEngagementPanelSectionListRendererHost)[identifier-tag] {
+    max-width: min(100%,var(--ysm-width)); min-width: 0; box-sizing: border-box;
+  }
+
+}
+
+/* The language metadata dialog and subtitle editor have different DOMs. */
+@media (max-width: 1199px) {
+  html[data-ysm] :is(.ytgnLanguageDialogContent,.ytgnLanguageDialogContentSections,
+      .ytgnLanguageDialogContentAside,.ytgnLanguageDialogContentSectionsContainer) {
+    min-height: 0; flex-direction: column; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] .ytgnLanguageDialogContent { overflow-y: auto; }
+  html[data-ysm] :is(.ytgnLanguageDialogContentSections,.ytgnLanguageDialogContentAside) { flex: none; }
+  html[data-ysm] :is(.ytgnLanguageDialogMetadataSection,.ytgnLanguageDialogMetadataSectionHeader,
+      .ytgnLanguageDialogMetadataTitle,.ytgnLanguageDialogMetadataDescription,.ytgnLanguageDialogRow,
+      .ytgnLanguageDialogLanguageDetails,.ytgnVideoLanguagesSectionEtaProgressBar) {
+    max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] :is(.ytgnLanguageDialogMetadataSection,.ytgnLanguageDialogLanguageDetails) {
+    padding: var(--ysm-gutter);
+  }
+  html[data-ysm] :is(.ytgnLanguageDialogMetadataTitle,.ytgnLanguageDialogMetadataDescription) { height: auto; }
+  html[data-ysm] :is(.ytgnLanguageDialogRowLanguageDialogHeaderRow,.ytgnLanguageDialogRowLanguageDialogRow) > * {
+    min-width: 0; overflow-wrap: anywhere; box-sizing: border-box;
+  }
+  html[data-ysm] :is(.ytgnLanguageDialogRowLanguageDetailsActions,.ytgnLanguageDialogRowLanguageDetailsActionsHeader) {
+    flex: 0 0 44px;
+  }
+  html[data-ysm] :is(.ytgnLanguageDialogTitle,.ytgnLanguageDialogRowLanguageDetailsActions) { flex-wrap: wrap; }
+}
+
+@media (max-width: 1119px) {
+  html[data-ysm] .ytcpInboxItemHost {
+    grid-template-columns: minmax(0,1fr) 44px; min-width: 0; max-width: 100%;
+  }
+  html[data-ysm] .ytcpInboxItemInboxItemContainer {
+    grid-template-columns: 10px 46px minmax(0,1fr) min(19vw,85px) 4px; min-width: 0;
+  }
+  html[data-ysm] .ytcpInboxItemRoundedThumbnail { width: 40px; height: 40px; margin-left: 2px; }
+  html[data-ysm] .ytcpInboxItemContentThumbnail {
+    width: calc(100% - 4px); height: auto; aspect-ratio: 16/9; margin-left: 4px;
+  }
+  html[data-ysm] :is(.ytcpInboxItemContentWrapper,.ytcpInboxItemText,.ytcpInboxItemDetailsImage,
+      .ytcpInboxItemDetailsHost,.ytcpInboxItemContentThumbnail img,.ytcpInboxItemRoundedThumbnail img) {
+    max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere;
+  }
+  html[data-ysm] .ytcpInboxItemDetailsFooter { flex-wrap: wrap; }
+  html[data-ysm] .ytcpInboxItemText { white-space: normal; overflow-wrap: anywhere; }
+  html[data-ysm] .ytcpInboxItemMenuContainer { visibility: visible; opacity: 1; }
+  html[data-ysm] .ytcpInboxItemMenuButton { min-width: 40px; min-height: 44px; }
+}
+
+/* Retain the bitmap resolution and position crop handles in canvas space. */
+@media (max-width: 1023px) {
+  html[data-ysm] :is(ytcp-banner-editor,ytcp-profile-image-editor,ytcp-video-watermark-image-editor)
+      #canvas-container, html[data-ysm] .ytcpImageEditorDialogCanvasContainer {
+    min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; overflow: auto;
+  }
+  html[data-ysm] ytcp-banner-editor .warning {
+    position: static; width: 100%; box-sizing: border-box; padding: 8px var(--ysm-gutter);
+  }
+  html[data-ysm] ytcp-banner-editor .warning-msg { margin-inline-start: 8px; overflow-wrap: anywhere; }
+  html[data-ysm] :is(.ytcpImageEditorDialogCanvasParent,.canvas-parent.ytcp-banner-editor,
+      .canvas-parent.ytcp-profile-image-editor,.canvas-parent.ytcp-video-watermark-image-editor) {
+    max-width: 100%; min-width: 0; width: var(--ysm-bitmap-width,600px); margin-inline: auto;
+    zoom: var(--ysm-crop-zoom,1);
+  }
+}
+:is(ytcp-profile-image-editor,.ytcpImageEditorDialogCanvasParent) :is(canvas,[id$="-corner"],.ytcpImageEditorDialogDrag) {
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+@media (any-pointer: coarse) {
+  html[data-ysm] :is(ytcp-profile-image-editor [id$="-corner"],.ytcpImageEditorDialogDrag)::after {
+    content: ''; position: absolute; inset: -12px;
+  }
+}
+
+/* These workflows set a fixed minimum and a position when opened. Limit
+   the outer paper only, leaving nested dropdowns attached to their inputs. */
+@media (max-width: 959px) {
+  html[data-ysm] :is(ytve-face-selection-dialog,ytgn-editor-dialog,ytcp-permissions-migration-dialog,
+      ytmus-creation-usage-terms-dialog,ytpp-signup-contract-dialog,ytpp-monetization-stream-intro-dialog,
+      ytsp-tier-dialog,ytsp-offer-dialog,ytsp-sign-dialog,ytsp-community-dialog,ytpdg-transactions-dialog,
+      ytcr-editing-tool-dialog,ytcr-likeness-actions-dialog,ytcp-add-video-to-playlist-dialog,
+      ytcp-multi-picker-dialog,ytcp-rss-ingestion-dialog,ytcp-rss-welcome-dialog,
+      ytcp-profile-image-editor,ytcp-banner-editor,ytcp-video-watermark-image-editor,
+      ytpp-self-certification-questionnaire-dialog,yttou-policy-training-dialog)
+      > ytcp-dialog > tp-yt-paper-dialog#dialog {
+    position: fixed !important;
+    inset: calc(var(--ysm-top,0px) + env(safe-area-inset-top)) env(safe-area-inset-right)
+      calc(100% - var(--ysm-top,0px) - var(--ysm-height) + env(safe-area-inset-bottom))
+      env(safe-area-inset-left) !important;
+    margin: auto !important; width: var(--ysm-width) !important;
+    max-height: var(--ysm-room) !important; padding: 0;
+  }
+}
+

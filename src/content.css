@@ -1,0 +1,234 @@
+/* Studio already redistributes the middle column when two-columns is set.
+   Stack the populated hosts, keeping each card and its data binding intact. */
+html[data-ysm] :is(ytcd-channel-dashboard,ytcms-content-owner-dashboard) {
+  container-type: inline-size;
+  container-name: ysm-dashboard;
+  display: block;
+}
+@container ysm-dashboard (max-width: 1259px) {
+  :is(.main,.footer):is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) {
+    min-width: 0 !important;
+    --card-margin: 16px;
+    padding: var(--card-margin) var(--card-margin) 0;
+    box-sizing: border-box;
+  }
+  .cards:is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    column-gap: var(--card-margin);
+  }
+  ytcd-card-column.column { width: auto !important; margin: 0 !important; min-width: 0; }
+  .footer:is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) { flex-wrap: wrap; }
+  ytcd-dashboard-footer { max-width: 100%; margin: 8px 0 !important; }
+  ytcd-card-column > .card { box-sizing: border-box; max-width: 100%; }
+}
+@container ysm-dashboard (max-width: 900px) {
+  .cards:is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container ysm-dashboard (max-width: 679px) {
+  .main:is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) { --card-margin: 12px; }
+  .cards:is(.ytcd-channel-dashboard,.ytcms-content-owner-dashboard) { display: block !important; }
+  ytcd-card-column.column { display: block; }
+}
+
+@media (max-width: 1120px) {
+  html[data-ysm] :is(ytcp-video-details-section,.ytcpVideoDetailsSectionHost,
+    ytcp-playlist-details-section,ytcp-content-section,.ytcpContentSectionHeaderPageHeader,
+    .page-header.ytcp-content-section) {
+    min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] :is(#video-metadata-editor,ytcp-video-metadata-editor,ytcp-playlist-metadata-editor,.ytcpVideoDetailsSectionVideoMetadataEditor,
+    .ytcpPlaylistMetadataEditorHost,ytcp-uploads-review) {
+    flex-direction: column; width: 100%; max-width: 100%; box-sizing: border-box;
+    padding: 0 var(--ysm-gutter); gap: 12px;
+    --ytcp-video-metadata-editor-left-col-min-width: 0px;
+    --ytcp-video-metadata-info-player-width: 100%;
+    --ytcp-still-cell-width: clamp(80px, 27vw, 160px);
+  }
+  /* The player can also receive a literal width and height from Studio. */
+  html[data-ysm] ytcp-video-info {
+    width: min(100%, 440px); min-width: 0; max-width: 100%;
+    container-type: inline-size;
+    --ytcp-video-metadata-info-player-width: 100%;
+    --ytcp-video-metadata-info-player-height: 56.25cqi;
+  }
+  html[data-ysm] ytcp-video-info :is(.ytcpVideoInfoVideoPreviewContainer,.ytcpVideoInfoPlayer) {
+    box-sizing: border-box; min-width: 0; max-width: 100% !important;
+  }
+  html[data-ysm] ytcp-video-info:not(.ytcpVideoInfoIsVerticalPlayerEnabled) .ytcpVideoInfoPlayer {
+    width: 100% !important; height: auto !important; aspect-ratio: 16/9;
+  }
+  html[data-ysm] :is(ytcp-video-metadata-editor-sidepanel,ytcp-playlist-metadata-editor-sidepanel,
+    .ytcpPlaylistMetadataEditorSidepanel,.ytcpPlaylistMetadataEditorLeftCol,
+    .left-col.ytcp-video-metadata-editor,.left-col.ytcp-playlist-metadata-editor,
+    .left-col.ytcp-uploads-review,.right-col.ytcp-uploads-review) {
+    position: static !important; min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
+    padding-inline: 0; align-self: stretch;
+  }
+  html[data-ysm] :is(ytcp-video-metadata-editor-basics,ytcp-video-metadata-editor-advanced,ytcp-video-metadata-editor-sidepanel,
+    ytcp-playlist-metadata-editor,ytcp-uploads-dialog) :is(.row,.buttons,.top-row,.inputs,.cols,.columns,
+    .metadata-container,.buttons-container,.thumbnails-container,.visibility-container) { flex-wrap: wrap; }
+  html[data-ysm] :is(ytcp-video-metadata-editor-basics,ytcp-video-metadata-editor-sidepanel,
+    ytcp-social-suggestions-textbox,ytcp-video-metadata-info,ytcp-thumbnail-chooser,
+    ytcp-form-select,ytcp-textbox,ytcp-uploads-checks) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  html[data-ysm] ytcp-video-details-section :is(.buttons,.ytcpVideoDetailsSectionButtons) {
+    flex-wrap: wrap; height: auto; gap: 4px; margin-inline-start: auto;
+  }
+  html[data-ysm] ytcp-video-details-section ytcp-sticky-header {
+    position: sticky; top: 0; z-index: 3; background: var(--ysm-bg);
+  }
+  html[data-ysm] ytcp-uploads-dialog { --metadata-editor-left-col-min-width: 0px; }
+  html[data-ysm] ytcp-uploads-dialog :is(.details-header-wrapper,.top-row,#disclaimer,#content-wrapper,
+      .dialog-content,.dialog-footer,.inner-button-area,.ytcp-dialog-slot-content) {
+    min-width: 0; width: 100%; max-width: 100%; padding-inline: var(--ysm-gutter);
+    box-sizing: border-box; flex-wrap: wrap; height: auto;
+  }
+  html[data-ysm] :is(ytcp-uploads-dialog,ytls-broadcast-create-dialog,ytls-broadcast-edit-dialog) tp-yt-paper-dialog {
+    width: 100%; height: var(--ysm-room); min-height: 0; margin: 0;
+  }
+  html[data-ysm] :is(ytcp-uploads-dialog,ytls-broadcast-create-dialog) :is(#scrollable-content,ytcp-stepper,
+    ytcp-uploads-review,ytcp-uploads-checks,ytcp-uploads-basics,ytcp-uploads-video-elements) {
+    min-width: 0; max-width: 100%; overflow: auto;
+  }
+  html[data-ysm] :is(ytcp-uploads-dialog,ytcp-uploads-review) :is(.footer,.buttons) {
+    flex-wrap: wrap; height: auto; min-height: 48px;
+  }
+
+  /* Isolate wide grids from the page title, tabs and footer. */
+  html[data-ysm] :is(.ytcpContentSectionViewportViewport,ytcp-video-section,ytcp-playlist-section,
+    ytcp-post-section,ytcp-promotion-section,ytcp-playlist-video-section,ytcp-table-container) {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] :is(ytcp-video-section,ytcp-playlist-section,ytcp-post-section,
+    ytcp-promotion-section,ytcp-playlist-video-section) {
+    display: block; overflow: auto; overscroll-behavior-x: contain;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-ysm] .ysm-preview { display: flex; align-self: stretch; }
+  html[data-ysm] .ysm-preview + ytcp-video-metadata-editor-sidepanel:not([data-ysm-preview]) { display: none; }
+}
+@media (max-width: 759px) {
+  html[data-ysm] ytcp-video-section:has([data-ysm-card]) { overflow: visible; }
+  html[data-ysm] :is(ytcp-video-section-content,.ytcpVideoSectionContentHost):has([data-ysm-card]) {
+    width: 100% !important; min-width: 0 !important; max-width: 100%;
+  }
+  html[data-ysm] ytcp-video-section-content :is(#header,.video-table-content,ytcp-filter-bar,
+    #stuck-to-left-header,.stuck-to-left-header,ytcp-bulk-actions,ytcp-table-footer) {
+    width: 100% !important; max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  html[data-ysm] ytcp-video-section-content :is(ytcp-filter-bar,ytcp-bulk-actions,ytcp-table-footer,
+    .footer,.pagination) { overflow-x: auto; }
+  html[data-ysm] ytcp-video-section-content ytcp-table-header { display: block; overflow-x: auto; }
+  html[data-ysm] ytcp-video-section-content ytcp-table-header .cell-header {
+    position: static; flex: 0 0 auto !important;
+    padding: 0 10px !important; min-width: 44px !important; width: auto !important;
+  }
+  html[data-ysm] ytcp-video-section-content ytcp-table-header .cell-header:not(.tablecell-selection,.sortable,.tablecell-video):not(:has(button,[role=button])) {
+    display: none;
+  }
+  html[data-ysm] ytcp-video-section-content :is(ytcp-video-row,.video-table-content) {
+    height: auto !important; min-height: 0; max-width: 100%;
+  }
+  html[data-ysm] ytcp-video-row #row-container[data-ysm-card] {
+    display: grid; align-items: center; grid-template-columns: 36px minmax(0,1fr);
+    padding: 12px var(--ysm-gutter); gap: 6px; height: auto; box-sizing: border-box;
+    border-bottom: 1px solid var(--ysm-line);
+  }
+  html[data-ysm] #row-container[data-ysm-card] > .cell-body {
+    position: static !important; min-width: 0 !important; width: auto !important; height: auto !important;
+    max-width: 100% !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box;
+    grid-column: 1 / -1; background: transparent; overflow-wrap: anywhere;
+  }
+  html[data-ysm] #row-container[data-ysm-card] > .tablecell-selection {
+    grid-column: 1; grid-row: 1; align-self: start;
+  }
+  html[data-ysm] #row-container[data-ysm-card] > .cell-body:has(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video) {
+    grid-column: 2; grid-row: 1; overflow: visible;
+  }
+  html[data-ysm] #row-container[data-ysm-card] > .cell-body:not(.tablecell-selection):not(:has(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video)) {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; white-space: normal;
+  }
+  html[data-ysm] #row-container[data-ysm-card] > .cell-body:not(.tablecell-selection):not(:has(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video))::before {
+    content: attr(data-ysm-label);
+    flex: 0 0 33%; color: var(--ytcp-text-secondary); font-size: 13px; text-align: start;
+  }
+  html[data-ysm] #row-container[data-ysm-card]:not([data-ysm-details]) > .cell-body:not(.tablecell-selection,.tablecell-visibility,.tablecell-actions,.tablecell-failure):not(:has(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video)) {
+    display: none;
+  }
+  html[data-ysm] #row-container[data-ysm-card] .ysm-details { display: flex; grid-column: 1 / -1; }
+  html[data-ysm] [data-ysm-card] :is(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video,.video-info-wrapper) {
+    display: flex; min-width: 0; align-items: start; flex-wrap: wrap; width: 100%;
+  }
+  html[data-ysm] [data-ysm-card] #video-thumbnail-container {
+    width: clamp(86px,24vw,120px); height: auto; aspect-ratio: 16/9;
+  }
+  html[data-ysm] [data-ysm-card] .right-section { min-width: 0; flex: 1; padding-inline: 8px 0; margin: 0; }
+  html[data-ysm] [data-ysm-card] :is(.video-title-wrapper,#video-title,#video-title span) {
+    white-space: normal; overflow-wrap: anywhere; height: auto; max-height: none;
+    margin: 0; padding: 0; line-height: 1.45;
+  }
+  html[data-ysm] [data-ysm-card] .video-under-title-wrapper:not(:has(#hover-items)) { display: none; }
+  html[data-ysm] [data-ysm-card]:not([data-ysm-details]) #hover-items { display: none !important; }
+  /* Let the action strip use the space under the thumbnail too. Keep
+     Studio's links, event targets and order intact. */
+  html[data-ysm] [data-ysm-details] :is(ytcp-video-list-cell-video,ytcp-video-list-cell-reel-video,
+      .video-info-wrapper):has(> .right-section > #hover-items) {
+    display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 8px; align-items: center;
+  }
+  html[data-ysm] [data-ysm-details] .right-section:has(> #hover-items) { display: contents; }
+  html[data-ysm] [data-ysm-details] .right-section:has(> #hover-items) > :not(#hover-items) {
+    grid-column: 2; min-width: 0;
+  }
+  html[data-ysm] [data-ysm-details] #hover-items {
+    display: flex !important; grid-column: 1 / -1; align-items: center; flex-wrap: wrap; gap: 4px;
+    position: static; height: auto !important; visibility: visible; opacity: 1; margin: 0;
+  }
+  /* .hover-item is either a link wrapping an icon button or the button
+     itself. Sizing the content box of the latter also scales yt-icon. */
+  html[data-ysm] [data-ysm-details] #hover-items :is(.hover-item,ytcp-icon-button) {
+    display: inline-flex; align-items: center; justify-content: center;
+    box-sizing: border-box; width: 44px; height: 44px; margin: 0; padding: 0; visibility: visible;
+  }
+  html[data-ysm] [data-ysm-details] #hover-items ytcp-icon-button yt-icon {
+    width: 24px; height: 24px; flex: none;
+  }
+  html[data-ysm] [data-ysm-card] :is(ytcp-video-list-cell-actions,.content-wrapper.ytcp-video-list-cell-actions) {
+    min-width: 0; flex-wrap: wrap;
+  }
+  html[data-ysm] :is(ytcp-video-metadata-editor-basics,ytcp-video-metadata-editor-advanced,ytcp-uploads-dialog)
+    :is(.row,.col,.left-col,.right-col) {
+    flex-basis: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; margin-inline: 0;
+  }
+}
+
+@media (max-width: 1119px) {
+  html[data-ysm] .ytcpVideoThumbnailEditorEditors {
+    display: flex; flex-wrap: wrap; gap: 8px; height: auto;
+  }
+  html[data-ysm] .ytcpVideoThumbnailEditorEditors > * { margin: 0; }
+  html[data-ysm] ytcp-video-metadata-editor-advanced .compact-row {
+    flex-wrap: wrap; gap: 6px; height: auto;
+  }
+  html[data-ysm] ytcp-video-metadata-editor-advanced .compact-row > * {
+    margin: 0; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] :is(ytcp-video-metadata-editor-advanced,ytkc-made-for-kids-select)
+    :is(tp-yt-paper-radio-button,#radioLabel) {
+    height: auto; white-space: normal; min-width: 0; max-width: 100%;
+    overflow-wrap: anywhere; box-sizing: border-box;
+  }
+  html[data-ysm] #paid-product-placement-container .ytcpPaidProductPlacementSelectRadioGroup {
+    padding-inline-end: 20px; box-sizing: border-box;
+  }
+  html[data-ysm] :is(ytcp-clip-section,.ytcpClipSectionHost) ytcp-video-section-content,
+  html[data-ysm] ytcp-video-section-content:not(:has(ytcp-video-row)) {
+    width: 100% !important; min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  }
+  html[data-ysm] ytcp-clip-section :is(.content-message,.message-text,.tablecell-video,
+    #header,#table-content,.video-table-content,#footer-container,.no-content) {
+    max-width: 100% !important; min-width: 0 !important; box-sizing: border-box;
+  }
+  html[data-ysm] ytcp-clip-section #table-content:not(:has([data-ysm-card])) { overflow-x: auto; }
+}
