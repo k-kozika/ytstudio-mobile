@@ -4,6 +4,12 @@
 
 This userscript makes the web version of YouTube Studio easier to use on smartphones and in narrow desktop windows. The layout adapts to the window width. Touch controls also work on wider screens, including iPads in landscape mode.
 
+| before | after |
+| --- | --- |
+| <img width="300" alt="before" src="https://github.com/user-attachments/assets/8ff5e64d-05a6-44b0-af1e-cd8d9e6d3a9a" width="300" /> | <img width="300" alt="after" src="https://github.com/user-attachments/assets/3c87c373-3058-4ec3-ae1d-c5f7f857dd2b" />|
+
+
+
 ## Installation
 
 1. Get the [`youtube-studio-mobile.user.js`](https://github.com/k-kozika/ytstudio-mobile/releases/latest/download/youtube-studio-mobile.user.js) file.
