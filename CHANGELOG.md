@@ -2,6 +2,10 @@
 
 This changelog summarizes the main features and changes documented in the verification notes for each version.
 
+## v0.1.13
+
+Closing **New removal request** in **Content detection** now keeps the mobile layout.
+
 ## v0.1.12
 
 Added the Apache License 2.0 to the repository and declared `Apache-2.0` in the userscript metadata.
