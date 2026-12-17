@@ -31,7 +31,7 @@ jobs:
           runtime: node@26
           require-lockfile: true
       - run: pnpm run build
-      - uses: actions/upload-artifact@v8
+      - uses: actions/upload-artifact@v7
         with:
           name: youtube-studio-mobile-${{ matrix.sha }}
           path: dist/youtube-studio-mobile.user.js
