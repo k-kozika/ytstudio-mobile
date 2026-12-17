@@ -2,6 +2,10 @@
 
 This changelog summarizes the main features and changes documented in the verification notes for each version.
 
+## v0.1.11
+
+The published userscript now preserves formatting in both JavaScript and CSS for easier review on Greasy Fork. GitHub Releases now include the built userscript.
+
 ## v0.1.10
 
 Fixed an issue where selecting a page while the left menu was opening left the menu covering parts of the new page, including subtitle fields. Enlarged the tap targets for status labels in each video's subtitle list.
