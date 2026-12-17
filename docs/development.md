@@ -11,6 +11,8 @@ pnpm run build
 
 The build produces a single file, `dist/youtube-studio-mobile.user.js`. Follow the [installation instructions](../README.md#installation) to load it into your browser.
 
+Use the same file for Greasy Fork. The build keeps JavaScript and CSS unminified and preserves line breaks in the embedded stylesheet so readers can inspect it before installation. See the [Greasy Fork posting rules](https://greasyfork.org/en/help/code-rules).
+
 ## GitHub Actions
 
 Each branch push builds every commit in the push. Download the artifact named `youtube-studio-mobile-<commit SHA>` from the workflow run.
