@@ -8,11 +8,13 @@ This userscript makes the web version of YouTube Studio easier to use on smartph
 
 1. Get the [`youtube-studio-mobile.user.js`](https://github.com/k-kozika/ytstudio-mobile/releases/latest/download/youtube-studio-mobile.user.js) file.
    You can either build it locally by following the [build instructions](docs/development.md), or get it from [Greasy Fork](https://greasyfork.org/scripts/611413).
+
 2. Install the userscript using a compatible app or browser extension:
 
 - iOS / iPadOS (Safari): [Userscripts](https://apps.apple.com/app/id1463298887)
 - Android (Firefox): [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/)
-  Import the downloaded file into your userscript manager, or create a new script and paste the entire contents of the file.
+
+Import the downloaded file into your userscript manager, or create a new script and paste the entire contents of the file.
 
 3. Allow the script to run on `studio.youtube.com` and reload [YouTube Studio](https://studio.youtube.com/). If you only see a prompt to use the app, request the desktop site in your browser.
 
