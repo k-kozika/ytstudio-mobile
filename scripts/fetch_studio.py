@@ -118,7 +118,8 @@ A4oAVe viUWV e3UtW ojGT6d artist_roster inbox omnisearch_results file_picker cs_
 
 def modules(page, url, out):
     source = (out / "creatorstudio.js").read_text()
-    table = re.search(r"_ModuleManager_initialize\('([\w,:/]+)'", source)[1].split("/")
+    init = re.search(r"_ModuleManager_initialize\('([\w,:/]+)'", source)
+    table = init[1].split("/")
     names = [row.partition(":")[0] for row in table]
     deps = {name: {names[int(i, 36)] for i in row.partition(":")[2].split(",") if i}
             for name, row in zip(names, table)}
@@ -127,6 +128,13 @@ def modules(page, url, out):
     css = re.search(r"_F_cssRowKey\s*=\s*'([\w.-]+)'", page)[1]
     signature = re.search(r"_F_combinedSignature\s*=\s*'([\w.-]+)'", page)[1]
     requested = set(fields["m"].split(","))
+    # The minifier renames the registration function between Studio builds.
+    # Identify it by calls registering known startup modules after initialization.
+    calls = re.compile(r"""_\.([\w$]+)\(\s*["'](\w+)["']\s*\)""")
+    functions = {fn for fn, name in calls.findall(source, init.end()) if name in requested - {"core"}}
+    if len(functions) != 1:
+        raise ValueError("Cannot identify Studio's module registration function")
+    register = functions.pop()
     covered = set()
 
     def mark(ids):
@@ -142,7 +150,7 @@ def modules(page, url, out):
                 f"/exm={','.join(sorted(requested))}/excm={fields['excm']}"
                 f"/ed=1/br=1/rs={signature}/m={','.join(ids)}")
         data = download(link, out / "modules" / (filename + ".js"))
-        registered = set(re.findall(r'_.kd\("(\w+)"', data))
+        registered = {name for fn, name in calls.findall(data) if fn == register}
         absent = set(ids) - registered
         if absent and not (all(re.fullmatch(r"sy[0-9a-z]+", n) for n in ids)
                            and "var window=this;\n}).call" in data):
@@ -170,7 +178,7 @@ def modules(page, url, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, required=True, help="Studio HTML before masking")
-    parser.add_argument("--out", type=Path, default=Path("studio-rebuilt"))
+    parser.add_argument("--out", type=Path, default=Path("studio"), help="Output directory (default: %(default)s)")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Output must be a new directory")
