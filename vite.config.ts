@@ -32,6 +32,7 @@ export default defineConfig({
         'run-at': 'document-start',
         noframes: true,
         grant: 'none',
+        license: "Apache-2.0"
       },
       build: { fileName: 'youtube-studio-mobile.user.js' },
     }),
