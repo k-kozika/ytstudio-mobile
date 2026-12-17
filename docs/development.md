@@ -11,6 +11,12 @@ pnpm run build
 
 The build produces a single file, `dist/youtube-studio-mobile.user.js`. Follow the [installation instructions](../README.md#installation) to load it into your browser.
 
+## GitHub Actions
+
+Each branch push builds every commit in the push. Download the artifact named `youtube-studio-mobile-<commit SHA>` from the workflow run.
+
+Pushing a tag that starts with `v` publishes a GitHub Release with `youtube-studio-mobile.user.js` attached. Set the version in `package.json` before tagging, since it supplies the userscript's `@version`.
+
 ## Test
 
 ```sh
