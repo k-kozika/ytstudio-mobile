@@ -35,6 +35,8 @@ export default defineConfig({
         noframes: true,
         grant: "none",
         license: "Apache-2.0",
+        supportURL: "https://github.com/k-kozika/ytstudio-mobile/issues",
+        homepageURL: "https://github.com/k-kozika/ytstudio-mobile"
       },
       build: { fileName: "youtube-studio-mobile.user.js" },
     }),
