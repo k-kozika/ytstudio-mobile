@@ -1,200 +1,529 @@
 @media (max-width: 1119px) {
   /* Community and replies. The two generations use different class names. */
-  html[data-ysm] :is(ytcp-comment,.ytcpCommentRendererHost,ytcp-comments-section,ytcp-commentbox,
-    .ytcpCommentsSectionCommentbox,.ytcpCommentsDigestContent,.ytcpCommentsDigestThumbnailPlaceholder) {
-    --ytcp-reply-margin-left: 16px; min-width: 0; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytcp-comment,
+      .ytcpCommentRendererHost,
+      ytcp-comments-section,
+      ytcp-commentbox,
+      .ytcpCommentsSectionCommentbox,
+      .ytcpCommentsDigestContent,
+      .ytcpCommentsDigestThumbnailPlaceholder
+    ) {
+    --ytcp-reply-margin-left: 16px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytcp-comment,.ytcpCommentRendererHost) { padding-inline: var(--ysm-gutter); }
-  html[data-ysm] :is(#comment-row.ytcp-comment,.ytcpCommentRendererCommentRow,.ytcpCommentsDigestHost) {
-    flex-direction: column; gap: 6px;
+  html[data-ysm] :is(ytcp-comment, .ytcpCommentRendererHost) {
+    padding-inline: var(--ysm-gutter);
   }
-  html[data-ysm] :is(#body.ytcp-comment,#content.ytcp-comment,#edit-dialog-container.ytcp-comment,
-    #reply-right-alignment.ytcp-comment,#discussion-tab-text-container.ytcp-comment,
-    ytcp-comment-video-thumbnail.ytcp-comment,.ytcpCommentRendererBody,.ytcpCommentRendererContent,
-    .ytcpCommentRendererEditDialogContainer,.ytcpCommentRendererReplyRightAlignment,
-    .ytcpCommentRendererVideoThumbnail,.ytcpCommentsColumnHeadersCommentHeader,
-    .ytcpCommentsColumnHeadersContentHeader,.ytcpCommentsColumnHeadersHeaderText) {
-    min-width: 0 !important; max-width: 100%; flex-basis: auto;
-    overflow-wrap: anywhere; justify-content: start;
+  html[data-ysm]
+    :is(
+      #comment-row.ytcp-comment,
+      .ytcpCommentRendererCommentRow,
+      .ytcpCommentsDigestHost
+    ) {
+    flex-direction: column;
+    gap: 6px;
   }
-  html[data-ysm] :is(ytcp-comment,ytcp-comment-thread,.ytcpCommentRendererHost) :is(#actions,
-    #action-buttons,.actions,.ytcpCommentRendererActions,.ytcpCommentRendererActionButtons) {
-    flex-wrap: wrap; opacity: 1; visibility: visible;
+  html[data-ysm]
+    :is(
+      #body.ytcp-comment,
+      #content.ytcp-comment,
+      #edit-dialog-container.ytcp-comment,
+      #reply-right-alignment.ytcp-comment,
+      #discussion-tab-text-container.ytcp-comment,
+      ytcp-comment-video-thumbnail.ytcp-comment,
+      .ytcpCommentRendererBody,
+      .ytcpCommentRendererContent,
+      .ytcpCommentRendererEditDialogContainer,
+      .ytcpCommentRendererReplyRightAlignment,
+      .ytcpCommentRendererVideoThumbnail,
+      .ytcpCommentsColumnHeadersCommentHeader,
+      .ytcpCommentsColumnHeadersContentHeader,
+      .ytcpCommentsColumnHeadersHeaderText
+    ) {
+    min-width: 0 !important;
+    max-width: 100%;
+    flex-basis: auto;
+    overflow-wrap: anywhere;
+    justify-content: start;
   }
-  html[data-ysm] :is(ytcp-comments-column-headers,ytcp-comments-filter,ytcp-comment-moderation-menu,
-    ytcp-community-section,ytcp-comments-section) { min-width: 0; max-width: 100%; overflow-x: auto; }
+  html[data-ysm]
+    :is(ytcp-comment, ytcp-comment-thread, .ytcpCommentRendererHost)
+    :is(
+      #actions,
+      #action-buttons,
+      .actions,
+      .ytcpCommentRendererActions,
+      .ytcpCommentRendererActionButtons
+    ) {
+    flex-wrap: wrap;
+    opacity: 1;
+    visibility: visible;
+  }
+  html[data-ysm]
+    :is(
+      ytcp-comments-column-headers,
+      ytcp-comments-filter,
+      ytcp-comment-moderation-menu,
+      ytcp-community-section,
+      ytcp-comments-section
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 
   /* Channel, subtitles, copyright and monetization. */
-  html[data-ysm] ytcp-channel-editing-sections-tab .container.ytcp-channel-editing-sections-tab {
-    grid-template-columns: minmax(0,1fr); grid-template-areas: "a" "b" "c" "d";
+  html[data-ysm]
+    ytcp-channel-editing-sections-tab
+    .container.ytcp-channel-editing-sections-tab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "a" "b" "c" "d";
   }
-  html[data-ysm] ytcp-channel-editing-sections-tab .section { min-width: 0; margin-inline: var(--ysm-gutter); }
-  html[data-ysm] :is(ytgn-metadata-editor #metadata-editor-wrapper,ytgn-channel-translations-list #footer,
-    ytgn-multi-audio-preview-player #preview-player-container,ytgn-multi-audio-preview-player #audio-track-selector,
-    ytgn-dubbing-snapshot .image-container,ytve-captions-editor-language-select-dialog ytcp-form-language-input) {
-    max-width: 100%; min-width: 0; box-sizing: border-box;
+  html[data-ysm] ytcp-channel-editing-sections-tab .section {
+    min-width: 0;
+    margin-inline: var(--ysm-gutter);
   }
-  html[data-ysm] ytgn-channel-translations-list { display: block; max-width: 100%; overflow: auto; }
-  html[data-ysm] ytgn-metadata-editor #metadata-editor-wrapper { flex-wrap: wrap; overflow: auto; }
-  html[data-ysm] :is(ytcp-channel-editing-profile-tab,.ytcpChannelEditingProfileTabHost,
-    .ytgn-editor-dialog-columns-container,.ytPostMetadataEditorHost,ytcp-post-metadata-editor,
-    ytsp-section #content,ytsp-section #bottom-row,.tiered-prepartner-double-column,
-    .overview-double-column,.overview-single-column) { flex-direction: column; }
-  html[data-ysm] :is(.main-sections.ytcp-channel-editing-profile-tab,#business-email.ytcp-channel-editing-profile-tab,
-    .ytcpChannelEditingProfileTabMainSections,.YtcpChannelLinksSection,.ytcpChannelUrlSection,
-    .YtcpChannelEditingTranslationChipContainer,.ytgnVideoLanguagesSectionVideoTranslationsList,
-    .ytgn-editor-dialog-video-content-container,.ytPostMetadataEditorHost,.ytPostMetadataEditorLeftWrapper,
-    ytsp-section,ytmonet-video-monetization-editor,ytcms-video-rights-management-section,
-    ytmonet-overview #overview-main-container,.start-earning-journey-container,.tiered-prepartner-double-column,
-    ytpdg-dashboard,ytpdg-dashboard-freemium-hype,ytshopping-affiliate-program,.ytshoppingChannelSectionHost,
-    .ytcpYtfbBcxOfferOpenCallPageContent,.ytcpYtfbBcxOfferOutreachPageContent) {
-    min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytgn-metadata-editor #metadata-editor-wrapper,
+      ytgn-channel-translations-list #footer,
+      ytgn-multi-audio-preview-player #preview-player-container,
+      ytgn-multi-audio-preview-player #audio-track-selector,
+      ytgn-dubbing-snapshot .image-container,
+      ytve-captions-editor-language-select-dialog ytcp-form-language-input
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytcp-shelves-section,.ytcpShelvesSectionHost,ytcp-channel-links,
-    .ytgn-editor-dialog-columns-container,.ytgnVideoLanguagesSectionVideoTranslationsList,
-    ytcp-video-translations-list,ytgn-video-languages-section,ytcp-permissions-user-table,
-    ytcr-takedown-video-table,ytcp-copyright-section,ytcr-overview-flow-step,
-    ytmonet-video-monetization-editor,ytcp-settings-dialog #form-container,ytcp-playlist-section-content,
-    ytcp-banner-editor #canvas-container,ytcp-video-watermark-image-editor #canvas-container,
-    .ytciPitchDialogHost,.contentInspirationYtciFeedHost,.contentInspirationYtciSpotlightContainer) {
-    max-width: 100%; min-width: 0; overflow: auto; box-sizing: border-box;
+  html[data-ysm] ytgn-channel-translations-list {
+    display: block;
+    max-width: 100%;
+    overflow: auto;
   }
-  html[data-ysm] ytmonet-overview :is(.cards-container,#cards-container,.ypp-options-card) {
-    display: flex; flex-wrap: wrap; gap: 12px;
+  html[data-ysm] ytgn-metadata-editor #metadata-editor-wrapper {
+    flex-wrap: wrap;
+    overflow: auto;
   }
-  html[data-ysm] ytmonet-overview :is(.cards-container,#cards-container) ytcp-card {
-    flex: 1 1 280px; min-width: 0; max-width: 100%; width: auto;
+  html[data-ysm]
+    :is(
+      ytcp-channel-editing-profile-tab,
+      .ytcpChannelEditingProfileTabHost,
+      .ytgn-editor-dialog-columns-container,
+      .ytPostMetadataEditorHost,
+      ytcp-post-metadata-editor,
+      ytsp-section #content,
+      ytsp-section #bottom-row,
+      .tiered-prepartner-double-column,
+      .overview-double-column,
+      .overview-single-column
+    ) {
+    flex-direction: column;
   }
-  html[data-ysm] ytmonet-overview :is(#intro-image,.appeal-message) { max-width: 100%; height: auto; }
-  html[data-ysm] ytpp-signup-overview :is(ytpp-eligibility-summary,.body-text,.prepartner-container,
-    .ytcp-promo-page-slot-headline,.ytcp-promo-page-slot-subheading) {
-    max-width: 100%; box-sizing: border-box; min-width: 0;
+  html[data-ysm]
+    :is(
+      .main-sections.ytcp-channel-editing-profile-tab,
+      #business-email.ytcp-channel-editing-profile-tab,
+      .ytcpChannelEditingProfileTabMainSections,
+      .YtcpChannelLinksSection,
+      .ytcpChannelUrlSection,
+      .YtcpChannelEditingTranslationChipContainer,
+      .ytgnVideoLanguagesSectionVideoTranslationsList,
+      .ytgn-editor-dialog-video-content-container,
+      .ytPostMetadataEditorHost,
+      .ytPostMetadataEditorLeftWrapper,
+      ytsp-section,
+      ytmonet-video-monetization-editor,
+      ytcms-video-rights-management-section,
+      ytmonet-overview #overview-main-container,
+      .start-earning-journey-container,
+      .tiered-prepartner-double-column,
+      ytpdg-dashboard,
+      ytpdg-dashboard-freemium-hype,
+      ytshopping-affiliate-program,
+      .ytshoppingChannelSectionHost,
+      .ytcpYtfbBcxOfferOpenCallPageContent,
+      .ytcpYtfbBcxOfferOutreachPageContent
+    ) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytsp-emoji,ytsp-announcement-video .expansion-panel-content,ytsp-offer-dialog .video-element) {
-    max-width: 100%; overflow: auto;
+  html[data-ysm]
+    :is(
+      ytcp-shelves-section,
+      .ytcpShelvesSectionHost,
+      ytcp-channel-links,
+      .ytgn-editor-dialog-columns-container,
+      .ytgnVideoLanguagesSectionVideoTranslationsList,
+      ytcp-video-translations-list,
+      ytgn-video-languages-section,
+      ytcp-permissions-user-table,
+      ytcr-takedown-video-table,
+      ytcp-copyright-section,
+      ytcr-overview-flow-step,
+      ytmonet-video-monetization-editor,
+      ytcp-settings-dialog #form-container,
+      ytcp-playlist-section-content,
+      ytcp-banner-editor #canvas-container,
+      ytcp-video-watermark-image-editor #canvas-container,
+      .ytciPitchDialogHost,
+      .contentInspirationYtciFeedHost,
+      .contentInspirationYtciSpotlightContainer
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    overflow: auto;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    ytmonet-overview
+    :is(.cards-container, #cards-container, .ypp-options-card) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  html[data-ysm]
+    ytmonet-overview
+    :is(.cards-container, #cards-container)
+    ytcp-card {
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+  }
+  html[data-ysm] ytmonet-overview :is(#intro-image, .appeal-message) {
+    max-width: 100%;
+    height: auto;
+  }
+  html[data-ysm]
+    ytpp-signup-overview
+    :is(
+      ytpp-eligibility-summary,
+      .body-text,
+      .prepartner-container,
+      .ytcp-promo-page-slot-headline,
+      .ytcp-promo-page-slot-subheading
+    ) {
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  html[data-ysm]
+    :is(
+      ytsp-emoji,
+      ytsp-announcement-video .expansion-panel-content,
+      ytsp-offer-dialog .video-element
+    ) {
+    max-width: 100%;
+    overflow: auto;
   }
 
   /* Studio writes a 920px minimum back to both the page and the player. */
-  html[data-ysm] :is(ytmus-page,ytmus-player) {
-    min-width: 0 !important; width: 100% !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] :is(ytmus-page, ytmus-player) {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytmus-page { overflow: auto; }
+  html[data-ysm] ytmus-page {
+    overflow: auto;
+  }
   html[data-ysm] ytmus-player {
-    flex-wrap: wrap; height: auto; min-height: 72px; padding: 8px var(--ysm-gutter);
-    gap: 4px; bottom: 0; inset-inline-start: 0;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 72px;
+    padding: 8px var(--ysm-gutter);
+    gap: 4px;
+    bottom: 0;
+    inset-inline-start: 0;
   }
-  html[data-ysm] ytmus-player :is(.track-info,.progress-bar) { min-width: 0; flex: 1 1 160px; max-width: 100%; }
-  html[data-ysm] ytmus-player .volume-control { width: 100px; }
-  html[data-ysm] :is(ytmus-library-table,ytmus-sound-effects-table,ytmus-starred-table,ytmus-table) {
-    max-width: 100%; min-width: 0; overflow-x: auto;
+  html[data-ysm] ytmus-player :is(.track-info, .progress-bar) {
+    min-width: 0;
+    flex: 1 1 160px;
+    max-width: 100%;
   }
-  html[data-ysm] ytmus-page :is(.content-message,.content-message .text,.title,.footer,.terms) {
-    max-width: 100%; flex-wrap: wrap; min-width: 0;
+  html[data-ysm] ytmus-player .volume-control {
+    width: 100px;
+  }
+  html[data-ysm]
+    :is(
+      ytmus-library-table,
+      ytmus-sound-effects-table,
+      ytmus-starred-table,
+      ytmus-table
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  html[data-ysm]
+    ytmus-page
+    :is(.content-message, .content-message .text, .title, .footer, .terms) {
+    max-width: 100%;
+    flex-wrap: wrap;
+    min-width: 0;
   }
 }
 
 @media (max-width: 1279px) {
-  html[data-ysm] :is(ytls-core-app #content,ytls-live-control-room-renderer,ytls-live-control-room-renderer #preview-container,
-    ytls-live-dashboard-page-renderer #main-section,ytls-live-dashboard-page-renderer #main-contents,
-    ytls-live-chat-container-renderer,ytls-broadcast-menu-item-renderer,ytls-confirm-broadcast-setup-renderer,
-    ytls-ads-settings,.ytlsAdsSettingsHost,.YtlsVideoAvailabilityChipBar) {
-    min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytls-core-app #content,
+      ytls-live-control-room-renderer,
+      ytls-live-control-room-renderer #preview-container,
+      ytls-live-dashboard-page-renderer #main-section,
+      ytls-live-dashboard-page-renderer #main-contents,
+      ytls-live-chat-container-renderer,
+      ytls-broadcast-menu-item-renderer,
+      ytls-confirm-broadcast-setup-renderer,
+      ytls-ads-settings,
+      .ytlsAdsSettingsHost,
+      .YtlsVideoAvailabilityChipBar
+    ) {
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytls-live-control-room-renderer { padding: var(--ysm-gutter); }
+  html[data-ysm] ytls-live-control-room-renderer {
+    padding: var(--ysm-gutter);
+  }
   html[data-ysm] ytls-live-control-room-renderer #preview-container {
-    width: min(100%,748px); height: auto; aspect-ratio: 16/9;
+    width: min(100%, 748px);
+    height: auto;
+    aspect-ratio: 16/9;
   }
-  html[data-ysm] ytls-live-control-room-renderer[active-layout=PORTRAIT] #preview-container {
-    width: min(100%,236px); height: auto; aspect-ratio: 9/16;
+  html[data-ysm]
+    ytls-live-control-room-renderer[active-layout="PORTRAIT"]
+    #preview-container {
+    width: min(100%, 236px);
+    height: auto;
+    aspect-ratio: 9/16;
   }
-  html[data-ysm] ytls-live-control-room-renderer #completed-thumbnail > * { max-width: 100%; }
-  html[data-ysm] ytls-live-dashboard-page-renderer { --chat-width: min(32vw, 360px); }
+  html[data-ysm] ytls-live-control-room-renderer #completed-thumbnail > * {
+    max-width: 100%;
+  }
+  html[data-ysm] ytls-live-dashboard-page-renderer {
+    --chat-width: min(32vw, 360px);
+  }
 }
 @media (max-width: 1023px) {
   html[data-ysm] ytls-core-app {
-    top: var(--ysm-top,0px); height: var(--ysm-height); bottom: auto; box-sizing: border-box;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    top: var(--ysm-top, 0px);
+    height: var(--ysm-height);
+    bottom: auto;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  html[data-ysm] ytls-core-app :is(#kiosk-content,#page,#body-content) { min-width: 0; }
-  html[data-ysm] ytls-core-app #body-container { position: relative; min-height: 0; }
+  html[data-ysm] ytls-core-app :is(#kiosk-content, #page, #body-content) {
+    min-width: 0;
+  }
+  html[data-ysm] ytls-core-app #body-container {
+    position: relative;
+    min-height: 0;
+  }
   /* In the standalone camera flow the create form is the page itself.
      Its fit() positions a paper dialog over the entire viewport. Keep that
      dialog and its stacking context inside the live content pane. */
-  html[data-ysm] ytls-live-dashboard-page-renderer > #main-section:has(> ytls-broadcast-create-dialog) {
+  html[data-ysm]
+    ytls-live-dashboard-page-renderer
+    > #main-section:has(> ytls-broadcast-create-dialog) {
     isolation: isolate;
   }
-  html[data-ysm] ytls-live-dashboard-page-renderer > #main-section > ytls-broadcast-create-dialog
-      > tp-yt-paper-dialog#dialog:not([with-backdrop]) {
-    position: absolute !important; inset: 0 !important; margin: 0 !important;
-    width: 100% !important; height: 100% !important; max-height: 100% !important;
+  html[data-ysm]
+    ytls-live-dashboard-page-renderer
+    > #main-section
+    > ytls-broadcast-create-dialog
+    > tp-yt-paper-dialog#dialog:not([with-backdrop]) {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
     max-width: 100% !important;
   }
-  html[data-ysm] ytls-broadcast-create-dialog :is(.title-row,.step-content,.footer) {
-    padding-inline: var(--ysm-gutter); min-width: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytls-broadcast-create-dialog
+    :is(.title-row, .step-content, .footer) {
+    padding-inline: var(--ysm-gutter);
+    min-width: 0;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytls-broadcast-create-dialog .footer { height: auto; padding-block: 8px; flex-wrap: wrap; }
-  html[data-ysm] ytls-broadcast-create-dialog .header { flex: none; }
-  html[data-ysm] ytls-broadcast-create-dialog .dialog-title { min-width: 0; overflow-wrap: anywhere; }
-  html[data-ysm] ytls-broadcast-create-dialog .close-button-area { flex: none; }
-  html[data-ysm] ytls-broadcast-create-dialog #stepper { max-width: 100%; overflow-x: auto; }
-  html[data-ysm] ytls-broadcast-create-dialog #scrollable-content { min-height: 0; overflow-y: auto; }
-  html[data-ysm] ytls-core-app:has(ytls-header #collapse-expand-icon) ytls-navigation {
-    position: absolute; z-index: 8; inset-block: 0; inset-inline-start: 0;
-    background: var(--ysm-bg); max-width: calc(100% - 32px); overflow: auto;
+  html[data-ysm] ytls-broadcast-create-dialog .footer {
+    height: auto;
+    padding-block: 8px;
+    flex-wrap: wrap;
   }
-  html[data-ysm] ytls-core-app:has(ytls-header #collapse-expand-icon) ytls-navigation[collapsed-nav] {
-    visibility: hidden; pointer-events: none;
+  html[data-ysm] ytls-broadcast-create-dialog .header {
+    flex: none;
   }
-  html[data-ysm] ytls-header { height: auto; }
+  html[data-ysm] ytls-broadcast-create-dialog .dialog-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytls-broadcast-create-dialog .close-button-area {
+    flex: none;
+  }
+  html[data-ysm] ytls-broadcast-create-dialog #stepper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  html[data-ysm] ytls-broadcast-create-dialog #scrollable-content {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  html[data-ysm]
+    ytls-core-app:has(ytls-header #collapse-expand-icon)
+    ytls-navigation {
+    position: absolute;
+    z-index: 8;
+    inset-block: 0;
+    inset-inline-start: 0;
+    background: var(--ysm-bg);
+    max-width: calc(100% - 32px);
+    overflow: auto;
+  }
+  html[data-ysm]
+    ytls-core-app:has(ytls-header #collapse-expand-icon)
+    ytls-navigation[collapsed-nav] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  html[data-ysm] ytls-header {
+    height: auto;
+  }
   html[data-ysm] ytls-header header {
-    min-height: 52px; height: auto; padding-inline: 6px; flex-wrap: wrap; align-items: center;
+    min-height: 52px;
+    height: auto;
+    padding-inline: 6px;
+    flex-wrap: wrap;
+    align-items: center;
   }
-  html[data-ysm] ytls-header :is(.center-section,.right-section,.action-buttons) {
-    min-width: 0; max-width: 100%; overflow-x: auto;
+  html[data-ysm]
+    ytls-header
+    :is(.center-section, .right-section, .action-buttons) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
   }
-  html[data-ysm] ytls-header .right-section { flex: 1 1 216px; justify-content: start; }
-  html[data-ysm] ytls-header :is(#preview-badge,ytls-broadcast-status-overlay) { margin-inline-start: 6px; }
-  html[data-ysm] ytls-live-dashboard-page-renderer { flex-direction: column; --chat-width: 100%; }
+  html[data-ysm] ytls-header .right-section {
+    flex: 1 1 216px;
+    justify-content: start;
+  }
+  html[data-ysm]
+    ytls-header
+    :is(#preview-badge, ytls-broadcast-status-overlay) {
+    margin-inline-start: 6px;
+  }
+  html[data-ysm] ytls-live-dashboard-page-renderer {
+    flex-direction: column;
+    --chat-width: 100%;
+  }
   /* Studio mounts an empty chat host even on the stream management page. */
-  html[data-ysm] ytls-live-dashboard-page-renderer > #main-section { min-height: min(100%,320px); }
-  html[data-ysm] ytls-live-dashboard-page-renderer > #chat { flex: none; width: 100%; }
+  html[data-ysm] ytls-live-dashboard-page-renderer > #main-section {
+    min-height: min(100%, 320px);
+  }
+  html[data-ysm] ytls-live-dashboard-page-renderer > #chat {
+    flex: none;
+    width: 100%;
+  }
   html[data-ysm] #chat > ytls-live-chat-container-renderer[show-live-chat] {
-    flex: none; height: clamp(260px,40dvh,420px); margin: 0;
+    flex: none;
+    height: clamp(260px, 40dvh, 420px);
+    margin: 0;
   }
-  html[data-ysm] ytls-live-chat-container-renderer #chat-container { width: 100%; height: 100%; }
-  html[data-ysm] ytls-live-control-room-renderer :is(#summary-panel,#landscape-base,.conference-prompt-container) {
-    flex-wrap: wrap; height: auto; overflow: auto;
+  html[data-ysm] ytls-live-chat-container-renderer #chat-container {
+    width: 100%;
+    height: 100%;
   }
-  html[data-ysm] :is(ytls-live-dashboard-page-renderer,ytls-core-app) :is(#setup-containers,#main-contents,#broadcast-list) {
-    overflow: auto; min-height: 0;
+  html[data-ysm]
+    ytls-live-control-room-renderer
+    :is(#summary-panel, #landscape-base, .conference-prompt-container) {
+    flex-wrap: wrap;
+    height: auto;
+    overflow: auto;
+  }
+  html[data-ysm]
+    :is(ytls-live-dashboard-page-renderer, ytls-core-app)
+    :is(#setup-containers, #main-contents, #broadcast-list) {
+    overflow: auto;
+    min-height: 0;
   }
 }
 
-:is(ytcp-banner-editor,ytcp-video-watermark-image-editor) :is(canvas,[id$="-corner"]),
-:is(ytcp-shelves-section,ytcp-multi-entry-list,ytcp-channel-links) :is([class*="drag-handle"],[class*="DragHandle"],[icon$="drag_handle"]) {
-  touch-action: none; user-select: none; -webkit-user-select: none;
+:is(ytcp-banner-editor, ytcp-video-watermark-image-editor)
+  :is(canvas, [id$="-corner"]),
+:is(ytcp-shelves-section, ytcp-multi-entry-list, ytcp-channel-links)
+  :is([class*="drag-handle"], [class*="DragHandle"], [icon$="drag_handle"]) {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 @media (any-pointer: coarse) {
-  html[data-ysm] :is(ytcp-banner-editor,ytcp-video-watermark-image-editor) [id$="-corner"]::after {
-    content: ''; position: absolute; inset: -8px;
+  html[data-ysm]
+    :is(ytcp-banner-editor, ytcp-video-watermark-image-editor)
+    [id$="-corner"]::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
   }
-  html[data-ysm] :is(ytcp-shelves-section,ytcp-multi-entry-list,ytcp-channel-links)
-    :is([class*="drag-handle"],[class*="DragHandle"]) { min-width: 36px; min-height: 40px; visibility: visible; opacity: 1; }
+  html[data-ysm]
+    :is(ytcp-shelves-section, ytcp-multi-entry-list, ytcp-channel-links)
+    :is([class*="drag-handle"], [class*="DragHandle"]) {
+    min-width: 36px;
+    min-height: 40px;
+    visibility: visible;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1023px) {
-  html[data-ysm] ytls-broadcast-list-content :is(.no-content,.no-content-header,.no-content-message,
-    #scroll-container,#list-container,.subheading-row,.schedule-button-container) {
-    min-width: 0; max-width: 100%; flex-wrap: wrap; box-sizing: border-box;
+  html[data-ysm]
+    ytls-broadcast-list-content
+    :is(
+      .no-content,
+      .no-content-header,
+      .no-content-message,
+      #scroll-container,
+      #list-container,
+      .subheading-row,
+      .schedule-button-container
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytls-broadcast-list-content #schedule-button { margin-inline: 8px; }
+  html[data-ysm] ytls-broadcast-list-content #schedule-button {
+    margin-inline: 8px;
+  }
   html[data-ysm] ytls-recommendations-section .recommendations-container {
-    padding-inline: var(--ysm-gutter); scroll-snap-type: x proximity;
+    padding-inline: var(--ysm-gutter);
+    scroll-snap-type: x proximity;
   }
   html[data-ysm] ytls-recommendations-section .recommendations-container > * {
-    max-width: 100%; min-width: 0; scroll-snap-align: start; box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    box-sizing: border-box;
   }
-  html[data-ysm] .ytlsRecommendationsCardHost { flex: none; width: min(382px,100%); }
-  html[data-ysm] .ytlsRecommendationsCardCard { box-sizing: border-box; width: 100%; }
-  html[data-ysm] .ytlsRecommendationsCardAction { flex-wrap: wrap; margin-inline: var(--ysm-gutter); }
+  html[data-ysm] .ytlsRecommendationsCardHost {
+    flex: none;
+    width: min(382px, 100%);
+  }
+  html[data-ysm] .ytlsRecommendationsCardCard {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-ysm] .ytlsRecommendationsCardAction {
+    flex-wrap: wrap;
+    margin-inline: var(--ysm-gutter);
+  }
 }

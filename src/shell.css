@@ -4,18 +4,26 @@ html[data-ysm] {
   --ysm-line: var(--ytcp-line-divider, #8885);
   --ysm-fill: var(--ytcp-general-background-b, #8882);
   --ysm-gutter: clamp(10px, 3vw, 20px);
-  --ysm-safe: calc(env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px));
+  --ysm-safe: calc(
+    env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px)
+  );
   --ysm-width: calc(100vw - var(--ysm-safe));
   --ysm-height: 100dvh;
-  --ysm-room: calc(var(--ysm-height) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  --ysm-room: calc(
+    var(--ysm-height) - env(safe-area-inset-top, 0px) -
+      env(safe-area-inset-bottom, 0px)
+  );
 }
 
-html[data-ysm] :is(.ysm-toggle,.ysm-close-search,.ysm-step) {
+html[data-ysm] :is(.ysm-toggle, .ysm-close-search, .ysm-step) {
   display: none;
   align-items: center;
   justify-content: center;
   color: var(--ysm-ink);
-  font: 500 14px/1.3 Roboto, Arial, sans-serif;
+  font:
+    500 14px/1.3 Roboto,
+    Arial,
+    sans-serif;
   border: 0;
   border-radius: 20px;
   padding: 8px 14px;
@@ -26,7 +34,7 @@ html[data-ysm] :is(.ysm-toggle,.ysm-close-search,.ysm-step) {
   touch-action: manipulation;
 }
 html[data-ysm] .ysm-toggle:not(.ysm-more)::after {
-  content: '';
+  content: "";
   border: solid currentColor;
   border-width: 0 2px 2px 0;
   width: 6px;
@@ -34,40 +42,74 @@ html[data-ysm] .ysm-toggle:not(.ysm-more)::after {
   margin: -3px 2px 0 10px;
   transform: rotate(45deg);
 }
-html[data-ysm] .ysm-toggle[aria-expanded=true]::after {
+html[data-ysm] .ysm-toggle[aria-expanded="true"]::after {
   transform: rotate(225deg);
   margin-block: 3px 0;
 }
-html[data-ysm] :is(.ysm-toggle,.ysm-close-search,.ysm-step):focus-visible {
+html[data-ysm] :is(.ysm-toggle, .ysm-close-search, .ysm-step):focus-visible {
   outline: 2px solid var(--ytcp-call-to-action, #3ea6ff);
   outline-offset: -2px;
 }
 
 @media (max-width: 1279px), (any-pointer: coarse) {
-  html[data-ysm] .ytcpAppHeaderCreationMenu { --text-menu-item-height: 44px; }
-  html[data-ysm] .ytcpAppHeaderCreationMenu tp-yt-paper-item[has-anchor] a {
-    min-height: 44px; align-items: center;
+  html[data-ysm] .ytcpAppHeaderCreationMenu {
+    --text-menu-item-height: 44px;
   }
-  html[data-ysm] body { width: 100%; height: var(--ysm-height); }
-  html[data-ysm] :is(.ytcpEntityPageLayout,ytcp-entity-page:not(:has(.ytcpEntityPageLayout))) {
+  html[data-ysm] .ytcpAppHeaderCreationMenu tp-yt-paper-item[has-anchor] a {
+    min-height: 44px;
+    align-items: center;
+  }
+  html[data-ysm] body {
+    width: 100%;
+    height: var(--ysm-height);
+  }
+  html[data-ysm]
+    :is(
+      .ytcpEntityPageLayout,
+      ytcp-entity-page:not(:has(.ytcpEntityPageLayout))
+    ) {
     box-sizing: border-box;
     height: var(--ysm-height);
     top: var(--ysm-top, 0px);
     bottom: auto;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  html[data-ysm] #main { min-width: 0; scroll-padding-block: 92px 64px; }
-  html[data-ysm] :is(#main-container, .nav-and-main-content, .ytcpEntityPageNavAndMainContent) {
-    min-width: 0; min-height: 0;
+  html[data-ysm] #main {
+    min-width: 0;
+    scroll-padding-block: 92px 64px;
   }
-  html[data-ysm] #main .all-pages { min-width: 0; max-width: 100%; }
-  html[data-ysm] :is(input:not([type=checkbox],[type=radio]),textarea,[contenteditable=true]):focus {
+  html[data-ysm]
+    :is(
+      #main-container,
+      .nav-and-main-content,
+      .ytcpEntityPageNavAndMainContent
+    ) {
+    min-width: 0;
+    min-height: 0;
+  }
+  html[data-ysm] #main .all-pages {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-ysm]
+    :is(
+      input:not([type="checkbox"], [type="radio"]),
+      textarea,
+      [contenteditable="true"]
+    ):focus {
     font-size: max(16px, 1em);
     scroll-margin-block: 64px;
   }
 
   /* The dialog fit() routine writes min/max width inline on every open. */
-  html[data-ysm] :is(ytcp-dialog, tp-yt-paper-dialog, .ytcpDialogYtcpDialogDialog, #dialog.ytcp-dialog) {
+  html[data-ysm]
+    :is(
+      ytcp-dialog,
+      tp-yt-paper-dialog,
+      .ytcpDialogYtcpDialogDialog,
+      #dialog.ytcp-dialog
+    ) {
     box-sizing: border-box;
     min-width: 0 !important;
     max-height: var(--ysm-room) !important;
@@ -77,21 +119,46 @@ html[data-ysm] :is(.ysm-toggle,.ysm-close-search,.ysm-step):focus-visible {
     --ytcp-dialog-content-min-height: 0px;
   }
   /* Preserve smaller inline max-widths on confirmations. */
-  html[data-ysm] :is(.ytcpDialogYtcpDialogDialog,#dialog.ytcp-dialog) {
+  html[data-ysm] :is(.ytcpDialogYtcpDialogDialog, #dialog.ytcp-dialog) {
     width: min(100%, var(--ysm-width)) !important;
   }
-  html[data-ysm] tp-yt-paper-dialog:not(.ytcpDialogYtcpDialogDialog,#dialog.ytcp-dialog) {
+  html[data-ysm]
+    tp-yt-paper-dialog:not(.ytcpDialogYtcpDialogDialog, #dialog.ytcp-dialog) {
     max-width: var(--ysm-width) !important;
   }
-  html[data-ysm] :is(.ytcpDialogYtcpDialogContent,.content.ytcp-dialog, .ytcp-dialog-slot-content, #scrollable-content) {
-    min-width: 0; min-height: 0; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      .ytcpDialogYtcpDialogContent,
+      .content.ytcp-dialog,
+      .ytcp-dialog-slot-content,
+      #scrollable-content
+    ) {
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(.ytcp-dialog-slot-primary-footer,.ytcp-dialog-slot-secondary-footer,
-    .footer.ytcp-dialog,.ytcpDialogYtcpDialogFooter, .ytcp-dialog-slot-primary-header) {
-    flex-wrap: wrap; height: auto; min-width: 0;
+  html[data-ysm]
+    :is(
+      .ytcp-dialog-slot-primary-footer,
+      .ytcp-dialog-slot-secondary-footer,
+      .footer.ytcp-dialog,
+      .ytcpDialogYtcpDialogFooter,
+      .ytcp-dialog-slot-primary-header
+    ) {
+    flex-wrap: wrap;
+    height: auto;
+    min-width: 0;
   }
-  html[data-ysm] :is(tp-yt-iron-dropdown,ytcp-text-menu,ytcp-filter-dialog,
-    ytd-multi-page-menu-renderer, ytcp-tooltip, .ytcpAppOmnisearchResults) {
+  html[data-ysm]
+    :is(
+      tp-yt-iron-dropdown,
+      ytcp-text-menu,
+      ytcp-filter-dialog,
+      ytd-multi-page-menu-renderer,
+      ytcp-tooltip,
+      .ytcpAppOmnisearchResults
+    ) {
     max-inline-size: calc(var(--ysm-width) - 8px) !important;
     max-block-size: calc(var(--ysm-room) - 56px) !important;
     min-inline-size: 0 !important;
@@ -103,146 +170,339 @@ html[data-ysm] :is(.ysm-toggle,.ysm-close-search,.ysm-step):focus-visible {
   /* Studio closes the overlay on Polymer tap, but routes the link on click.
      Keep the hit target until the width transition has finished. */
   html[data-ysm] #nav-drawer {
-    position: absolute; inset-block: 0; inset-inline-start: 0;
-    z-index: 2; max-width: calc(var(--ysm-width) - 32px);
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    max-width: calc(var(--ysm-width) - 32px);
   }
-  html[data-ysm] #nav-drawer[collapsed-nav]:not([animating-nav]) { visibility: hidden; }
-  html[data-ysm] :is(.nav-drawer-collapsed-placeholder,.ytcpEntityPageNavDrawerCollapsedPlaceholder) { width: 0; }
-  html[data-ysm] :is(#persistent-panel-animation-container[showing],
-    .ytcpEntityPagePersistentPanelAnimationContainerShowing) {
-    position: absolute; inset: 0; width: 100%; z-index: 2;
+  html[data-ysm] #nav-drawer[collapsed-nav]:not([animating-nav]) {
+    visibility: hidden;
   }
-  html[data-ysm] #persistent-panel-container { width: 100%; min-width: 0; margin: 0; }
-  html[data-ysm] #persistent-panel-content { min-width: 0; }
-  html[data-ysm] #persistent-panel-drag-handle { display: none; }
+  html[data-ysm]
+    :is(
+      .nav-drawer-collapsed-placeholder,
+      .ytcpEntityPageNavDrawerCollapsedPlaceholder
+    ) {
+    width: 0;
+  }
+  html[data-ysm]
+    :is(
+      #persistent-panel-animation-container[showing],
+      .ytcpEntityPagePersistentPanelAnimationContainerShowing
+    ) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    z-index: 2;
+  }
+  html[data-ysm] #persistent-panel-container {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  html[data-ysm] #persistent-panel-content {
+    min-width: 0;
+  }
+  html[data-ysm] #persistent-panel-drag-handle {
+    display: none;
+  }
 
-  html[data-ysm] :is(ytcp-header,ytcp-bare-header,.ytcpAppHeaderHost) { min-width: 0; width: 100%; }
-  html[data-ysm] header.ytcpAppHeaderHeader { padding: 4px 10px 4px 4px; align-items: center; }
-  html[data-ysm] .ytcpAppHeaderCollapseExpandIcon { margin: 0; }
-  html[data-ysm] .ytcpAppHeaderRightSection { min-width: 0; }
-  html[data-ysm] .ytcpAppHeaderRightSectionContent { gap: 4px; flex: none; width: max-content; }
-  html[data-ysm] .ytcpAppHeaderIconsSection, html[data-ysm] .ytcpAppHeaderCreateIcon { margin: 0; }
-  html[data-ysm] .ytcpAppHeaderPaperProgress { width: 100%; }
+  html[data-ysm] :is(ytcp-header, ytcp-bare-header, .ytcpAppHeaderHost) {
+    min-width: 0;
+    width: 100%;
+  }
+  html[data-ysm] header.ytcpAppHeaderHeader {
+    padding: 4px 10px 4px 4px;
+    align-items: center;
+  }
+  html[data-ysm] .ytcpAppHeaderCollapseExpandIcon {
+    margin: 0;
+  }
+  html[data-ysm] .ytcpAppHeaderRightSection {
+    min-width: 0;
+  }
+  html[data-ysm] .ytcpAppHeaderRightSectionContent {
+    gap: 4px;
+    flex: none;
+    width: max-content;
+  }
+  html[data-ysm] .ytcpAppHeaderIconsSection,
+  html[data-ysm] .ytcpAppHeaderCreateIcon {
+    margin: 0;
+  }
+  html[data-ysm] .ytcpAppHeaderPaperProgress {
+    width: 100%;
+  }
   html[data-ysm] header.ytcpAppHeaderHeader .ytcpAppHeaderSearchIcon {
-    visibility: visible; opacity: 1;
+    visibility: visible;
+    opacity: 1;
   }
-  html[data-ysm] header.ytcpAppHeaderHeader:has(.ysm-close-search) .ytcpAppHeaderOmnisearch {
+  html[data-ysm]
+    header.ytcpAppHeaderHeader:has(.ysm-close-search)
+    .ytcpAppHeaderOmnisearch {
     /* Without a top inset the flex header centers the entire results list. */
-    top: 4px; bottom: auto; min-width: 0; max-width: none; width: auto; margin: 0; inset-inline: 6px 48px;
-    visibility: hidden; opacity: 0; pointer-events: none; transition: none;
+    top: 4px;
+    bottom: auto;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    margin: 0;
+    inset-inline: 6px 48px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
   }
-  html[data-ysm] header.ytcpAppHeaderHeader[data-ysm-search] .ytcpAppHeaderOmnisearch {
-    visibility: visible; opacity: 1; pointer-events: auto; z-index: 3;
+  html[data-ysm]
+    header.ytcpAppHeaderHeader[data-ysm-search]
+    .ytcpAppHeaderOmnisearch {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
   }
   html[data-ysm] header[data-ysm-search]::before {
-    content: ''; position: absolute; inset: 0; background: var(--ysm-bg); z-index: 2;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ysm-bg);
+    z-index: 2;
   }
   html[data-ysm] header[data-ysm-search] .ysm-close-search {
-    display: flex; position: absolute; inset-inline-end: 4px; z-index: 3; font-size: 24px;
+    display: flex;
+    position: absolute;
+    inset-inline-end: 4px;
+    z-index: 3;
+    font-size: 24px;
   }
-  html[data-ysm] ytcp-omnisearch :is(.ytcpAppOmnisearchResults,#results) {
-    width: calc(100% + 42px); max-height: calc(var(--ysm-room) - 64px);
-    box-sizing: border-box; overflow: auto; overscroll-behavior: contain;
+  html[data-ysm] ytcp-omnisearch :is(.ytcpAppOmnisearchResults, #results) {
+    width: calc(100% + 42px);
+    max-height: calc(var(--ysm-room) - 64px);
+    box-sizing: border-box;
+    overflow: auto;
+    overscroll-behavior: contain;
   }
   html[data-ysm] ytcp-omnisearch #results ytcp-video-row .cell-body {
-    flex: 1 1 auto !important; width: 100% !important; min-width: 0 !important;
-    padding-inline: 10px !important; box-sizing: border-box;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: 10px !important;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytcp-omnisearch #results :is(ytcp-video-list-cell-video,.right-section,
-    .video-title-wrapper,.entity-details,.ytcpOmnisearchResultsEntityDetails) {
-    min-width: 0; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    ytcp-omnisearch
+    #results
+    :is(
+      ytcp-video-list-cell-video,
+      .right-section,
+      .video-title-wrapper,
+      .entity-details,
+      .ytcpOmnisearchResultsEntityDetails
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytcp-omnisearch #results .right-section { flex: 1; padding-inline-start: 8px; }
+  html[data-ysm] ytcp-omnisearch #results .right-section {
+    flex: 1;
+    padding-inline-start: 8px;
+  }
   /* Inbox uses horizontal-align=end and fit() limits max-width to the
      trigger's right edge. Keep a gutter on both sides of the screen. */
   html[data-ysm] ytcp-inbox-dialog #inbox-dialog tp-yt-paper-dialog#dialog,
-  html[data-ysm] tp-yt-iron-dropdown:has(ytcp-engagement-panel-section-list-renderer[identifier-tag^="PAnotifications_inbox"]) {
+  html[data-ysm]
+    tp-yt-iron-dropdown:has(
+      ytcp-engagement-panel-section-list-renderer[identifier-tag^="PAnotifications_inbox"]
+    ) {
     position: fixed !important;
-    inset: calc(var(--ysm-top,0px) + env(safe-area-inset-top) + 54px)
-      calc(env(safe-area-inset-right) + 8px) auto calc(env(safe-area-inset-left) + 8px) !important;
-    margin: 0 !important; margin-inline-start: auto !important;
-    width: min(448px,var(--ysm-width) - 16px) !important;
-    max-width: calc(var(--ysm-width) - 16px) !important; min-width: 0 !important;
-    max-height: min(600px,var(--ysm-room) - 62px) !important; box-sizing: border-box;
+    inset: calc(var(--ysm-top, 0px) + env(safe-area-inset-top) + 54px)
+      calc(env(safe-area-inset-right) + 8px) auto
+      calc(env(safe-area-inset-left) + 8px) !important;
+    margin: 0 !important;
+    margin-inline-start: auto !important;
+    width: min(448px, var(--ysm-width) - 16px) !important;
+    max-width: calc(var(--ysm-width) - 16px) !important;
+    min-width: 0 !important;
+    max-height: min(600px, var(--ysm-room) - 62px) !important;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytcp-inbox-dialog,ytcp-inbox,.featuresYtcpInboxHost)
-    :is(.content.ytcp-dialog,.ytcp-dialog-slot-content,ytcp-inbox) {
-    flex: 1 1 auto; min-height: 0; min-width: 0; max-width: 100%; overflow-y: auto;
+  html[data-ysm]
+    :is(ytcp-inbox-dialog, ytcp-inbox, .featuresYtcpInboxHost)
+    :is(.content.ytcp-dialog, .ytcp-dialog-slot-content, ytcp-inbox) {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-y: auto;
   }
-  html[data-ysm] ytcp-engagement-panel-section-list-renderer[identifier-tag^="PAnotifications_inbox"] {
-    width: 100%; min-width: 0; max-width: 100%; max-height: calc(var(--ysm-room) - 62px);
+  html[data-ysm]
+    ytcp-engagement-panel-section-list-renderer[identifier-tag^="PAnotifications_inbox"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(var(--ysm-room) - 62px);
   }
-  html[data-ysm] :is(.page-title-container.ytcp-app,.ytcpEntityPageHeaderHost,ytcp-entity-page-header,
-    .ytcpContentSectionHeaderPageHeader,.page-header.ytcp-content-section) {
-    min-width: 0 !important; max-width: 100%; height: auto;
-    padding-inline: var(--ysm-gutter); box-sizing: border-box; align-items: center;
+  html[data-ysm]
+    :is(
+      .page-title-container.ytcp-app,
+      .ytcpEntityPageHeaderHost,
+      ytcp-entity-page-header,
+      .ytcpContentSectionHeaderPageHeader,
+      .page-header.ytcp-content-section
+    ) {
+    min-width: 0 !important;
+    max-width: 100%;
+    height: auto;
+    padding-inline: var(--ysm-gutter);
+    box-sizing: border-box;
+    align-items: center;
   }
-  html[data-ysm] #page-title-container { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-  html[data-ysm] :is(.wrapper.ytcp-entity-page-header,.ytcpEntityPageHeaderWrapper) {
-    display: flex; flex-wrap: wrap; align-items: center; max-width: 100%; padding-block: 6px; gap: 4px;
+  html[data-ysm] #page-title-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
   }
-  html[data-ysm] :is(.primary.ytcp-entity-page-header,.ytcpEntityPageHeaderPrimary) { flex: 1 1 180px; }
-  html[data-ysm] :is(#page-title-container .page-title, .page-title.ytcp-entity-page-header,
-    .ytcpEntityPageHeaderPageTitle,.ytcpContentHubPageTitle) {
-    padding: 10px 0; margin: 0; font-size: 21px; line-height: 1.3;
-    white-space: normal; overflow-wrap: anywhere; position: static;
+  html[data-ysm]
+    :is(.wrapper.ytcp-entity-page-header, .ytcpEntityPageHeaderWrapper) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+    padding-block: 6px;
+    gap: 4px;
   }
-  html[data-ysm] #dashboard-actions { position: static; margin-inline-start: auto; height: auto; }
-  html[data-ysm] :is(.wrapper.ytcp-primary-action-bar,.ytcpPrimaryActionBarWrapper) {
-    max-width: 100%; padding-inline: var(--ysm-gutter); box-sizing: border-box; margin: 0;
+  html[data-ysm]
+    :is(.primary.ytcp-entity-page-header, .ytcpEntityPageHeaderPrimary) {
+    flex: 1 1 180px;
   }
-  html[data-ysm] tp-yt-paper-tabs { min-width: 0; max-width: 100%; }
-  html[data-ysm] #tabsContainer.tp-yt-paper-tabs { overflow-x: auto; scrollbar-width: none; }
+  html[data-ysm]
+    :is(
+      #page-title-container .page-title,
+      .page-title.ytcp-entity-page-header,
+      .ytcpEntityPageHeaderPageTitle,
+      .ytcpContentHubPageTitle
+    ) {
+    padding: 10px 0;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    position: static;
+  }
+  html[data-ysm] #dashboard-actions {
+    position: static;
+    margin-inline-start: auto;
+    height: auto;
+  }
+  html[data-ysm]
+    :is(.wrapper.ytcp-primary-action-bar, .ytcpPrimaryActionBarWrapper) {
+    max-width: 100%;
+    padding-inline: var(--ysm-gutter);
+    box-sizing: border-box;
+    margin: 0;
+  }
+  html[data-ysm] tp-yt-paper-tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-ysm] #tabsContainer.tp-yt-paper-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 @media (max-width: 1023px) {
   html[data-ysm] header[data-ysm-overflow] .ysm-more {
-    display: inline-flex; padding: 4px; background: transparent;
+    display: inline-flex;
+    padding: 4px;
+    background: transparent;
   }
-  html[data-ysm] header[data-ysm-overflow]:not([data-ysm-more]) [data-ysm-extra] {
+  html[data-ysm]
+    header[data-ysm-overflow]:not([data-ysm-more])
+    [data-ysm-extra] {
     display: none !important;
   }
   /* Only the secondary actions leave the inline row. The search icon keeps
      exactly the same parent, width and position when the menu opens. */
   html[data-ysm] header[data-ysm-overflow][data-ysm-more]::after {
-    content: ''; position: absolute; top: 100%; inset-inline-end: 4px; z-index: 4;
-    width: var(--ysm-menu-width); height: var(--ysm-menu-height);
-    background: var(--ysm-bg); border-radius: 12px; box-shadow: 0 3px 20px #0003;
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 4px;
+    z-index: 4;
+    width: var(--ysm-menu-width);
+    height: var(--ysm-menu-height);
+    background: var(--ysm-bg);
+    border-radius: 12px;
+    box-shadow: 0 3px 20px #0003;
   }
   html[data-ysm] header[data-ysm-overflow][data-ysm-more] [data-ysm-extra] {
-    position: absolute; z-index: 5; top: calc(100% + var(--ysm-menu-y));
-    inset-inline-end: var(--ysm-menu-x); margin: 0;
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + var(--ysm-menu-y));
+    inset-inline-end: var(--ysm-menu-x);
+    margin: 0;
   }
   html[data-ysm] header[data-ysm-overflow] .ytcpAppHeaderCreateIcon {
     max-width: calc(var(--ysm-width) - 204px);
   }
 }
 @media (max-width: 639px) {
-  html[data-ysm] header.ytcpAppHeaderHeader ytcp-home-button { display: none; }
-  html[data-ysm] :is(ytcp-dialog, .ytcp-dialog-slot-content) { --ytcp-vertical-bumpers-size: 0px; }
-  html[data-ysm] :is(.ytcpDialogYtcpDialogDialog, #dialog.ytcp-dialog, tp-yt-paper-dialog[modal]) {
-    margin: 0 !important;
-    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  html[data-ysm] header.ytcpAppHeaderHeader ytcp-home-button {
+    display: none;
   }
-  html[data-ysm] :is(.ytcpDialogYtcpDialogContent,.content.ytcp-dialog,.ytcp-dialog-slot-content) {
-    overflow: auto; overscroll-behavior: contain;
+  html[data-ysm] :is(ytcp-dialog, .ytcp-dialog-slot-content) {
+    --ytcp-vertical-bumpers-size: 0px;
+  }
+  html[data-ysm]
+    :is(
+      .ytcpDialogYtcpDialogDialog,
+      #dialog.ytcp-dialog,
+      tp-yt-paper-dialog[modal]
+    ) {
+    margin: 0 !important;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  html[data-ysm]
+    :is(
+      .ytcpDialogYtcpDialogContent,
+      .content.ytcp-dialog,
+      .ytcp-dialog-slot-content
+    ) {
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 }
 
 @media (max-width: 1023px) {
   html[data-ysm] .ytcpAppHeaderAvatar #avatar-btn {
-    margin: 0; padding: 0; min-width: 34px; width: 100%;
+    margin: 0;
+    padding: 0;
+    min-width: 34px;
+    width: 100%;
   }
-  html[data-ysm] ytcp-activity-section ytcp-primary-action-bar { padding-inline: 4px; }
+  html[data-ysm] ytcp-activity-section ytcp-primary-action-bar {
+    padding-inline: 4px;
+  }
   html[data-ysm] ytcp-activity-section tp-yt-paper-tab.ytcp-activity-section {
-    flex-shrink: 0; margin-inline: 6px;
+    flex-shrink: 0;
+    margin-inline: 6px;
   }
 }
 @media (max-width: 1023px) and (max-height: 720px) {
   /* One scroll area prevents the fixed settings group from covering the
      last links while the drawer's thumbnail is still expanding. */
-  html[data-ysm] #nav-drawer #left-nav { overflow-y: auto; overscroll-behavior: contain; }
+  html[data-ysm] #nav-drawer #left-nav {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   html[data-ysm] #nav-drawer .top-section {
-    flex: none; height: auto; overflow: visible; min-height: max-content;
+    flex: none;
+    height: auto;
+    overflow: visible;
+    min-height: max-content;
   }
 }

@@ -1,140 +1,357 @@
 /* Keep Studio's 135px timeline origin. The projection and every marker are
    measured from this offset. Horizontal travel is via the native zoom/scrollbar. */
-.ysm-tools { display: none; }
+.ysm-tools {
+  display: none;
+}
 @media (max-width: 1023px), (any-pointer: coarse) {
-  html[data-ysm] :is(ytve-playhead:not([shadow]),ytve-trim-cut-marker:not(.hidden),
-    ytve-captions-marker:not([marker-type=captions-center]),ytve-blur-row-marker:not(.privacy-center),
-    ytve-endscreen-marker:not(.endscreen-center),ytve-audio-track-marker) #touch-area::after {
-    content: ''; position: absolute; inset: -3px -7px;
+  html[data-ysm]
+    :is(
+      ytve-playhead:not([shadow]),
+      ytve-trim-cut-marker:not(.hidden),
+      ytve-captions-marker:not([marker-type="captions-center"]),
+      ytve-blur-row-marker:not(.privacy-center),
+      ytve-endscreen-marker:not(.endscreen-center),
+      ytve-audio-track-marker
+    )
+    #touch-area::after {
+    content: "";
+    position: absolute;
+    inset: -3px -7px;
   }
-  html[data-ysm] :is(ytve-endscreen-editor-preview-overlay-item,ytve-blur-editor-preview-overlay-item) .drag::before {
-    content: ''; position: absolute; inset: -8px;
+  html[data-ysm]
+    :is(
+      ytve-endscreen-editor-preview-overlay-item,
+      ytve-blur-editor-preview-overlay-item
+    )
+    .drag::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
   }
-  html[data-ysm] :is(ytve-timeline-markers,ytve-playhead,ytve-timeline-horizontal-scrollbar,
-    ytve-endscreen-editor-preview-overlay,ytve-blur-editor-preview-overlay,.ytveCompositionSegmentVolumeHandle) {
-    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  html[data-ysm]
+    :is(
+      ytve-timeline-markers,
+      ytve-playhead,
+      ytve-timeline-horizontal-scrollbar,
+      ytve-endscreen-editor-preview-overlay,
+      ytve-blur-editor-preview-overlay,
+      .ytveCompositionSegmentVolumeHandle
+    ) {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
-  html[data-ysm] :is(ytve-app,ytve-modal-host,ytve-captions-editor-modal) #scrollbar {
-    height: 28px; padding-block: 6px; box-sizing: border-box;
+  html[data-ysm]
+    :is(ytve-app, ytve-modal-host, ytve-captions-editor-modal)
+    #scrollbar {
+    height: 28px;
+    padding-block: 6px;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytve-captions-editor-caption-segment-line :is(#add-segment-before-button,
-    #add-segment-after-button,#delete-segment-button,.delete-segment-button) {
-    visibility: visible; opacity: 1;
+  html[data-ysm]
+    ytve-captions-editor-caption-segment-line
+    :is(
+      #add-segment-before-button,
+      #add-segment-after-button,
+      #delete-segment-button,
+      .delete-segment-button
+    ) {
+    visibility: visible;
+    opacity: 1;
   }
-  html[data-ysm] ytve-entrypoint-options-panel [id^=add-],
-  html[data-ysm] ytve-toolbar ytcp-icon-button { min-height: 40px; min-width: 40px; visibility: visible; }
+  html[data-ysm] ytve-entrypoint-options-panel [id^="add-"],
+  html[data-ysm] ytve-toolbar ytcp-icon-button {
+    min-height: 40px;
+    min-width: 40px;
+    visibility: visible;
+  }
 
-  html[data-ysm] :is(ytve-app,ytve-editor,ytve-modal-host,ytve-captions-editor-modal) {
-    min-width: 0 !important; min-height: 0 !important; max-width: 100%;
-    box-sizing: border-box; --ytve-editor-min-width: 0px; --ytve-timeline-margin-bottom: 8px;
+  html[data-ysm]
+    :is(ytve-app, ytve-editor, ytve-modal-host, ytve-captions-editor-modal) {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    --ytve-editor-min-width: 0px;
+    --ytve-timeline-margin-bottom: 8px;
   }
-  html[data-ysm] :is(ytve-modal-host,ytve-captions-editor-modal) :is(ytcp-dialog,#dialog,tp-yt-paper-dialog) {
-    min-height: 0 !important; min-width: 0 !important; width: 100% !important;
-    max-height: var(--ysm-room) !important; height: var(--ysm-room) !important;
-    --ytcp-dialog-height: var(--ysm-room); --ytcp-dialog-padding: 0px;
+  html[data-ysm]
+    :is(ytve-modal-host, ytve-captions-editor-modal)
+    :is(ytcp-dialog, #dialog, tp-yt-paper-dialog) {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-height: var(--ysm-room) !important;
+    height: var(--ysm-room) !important;
+    --ytcp-dialog-height: var(--ysm-room);
+    --ytcp-dialog-padding: 0px;
     margin: 0 !important;
   }
-  html[data-ysm] :is(ytve-modal-host,ytve-captions-editor-modal) :is(#content,.content.ytcp-dialog,
-    .ytcp-dialog-slot-content,.ytcpDialogYtcpDialogContent) {
-    flex: 1 1 0; min-height: 0; min-width: 0; padding: 0; overflow: auto;
+  html[data-ysm]
+    :is(ytve-modal-host, ytve-captions-editor-modal)
+    :is(
+      #content,
+      .content.ytcp-dialog,
+      .ytcp-dialog-slot-content,
+      .ytcpDialogYtcpDialogContent
+    ) {
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    overflow: auto;
   }
-  html[data-ysm] :is(ytve-modal-host,ytve-captions-editor-modal) ytve-editor {
-    margin: 0; width: 100%;
+  html[data-ysm] :is(ytve-modal-host, ytve-captions-editor-modal) ytve-editor {
+    margin: 0;
+    width: 100%;
   }
-  html[data-ysm] :is(ytve-control-bar #control-bar-container,ytve-modal-host #header-container,
-    #video-editor-modal-host-header,#video-editor-captions-modal-header) {
-    padding: 4px 8px; gap: 4px; flex-wrap: wrap; min-width: 0; height: auto;
-    max-width: 100%; max-height: 24dvh; overflow: auto; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytve-control-bar #control-bar-container,
+      ytve-modal-host #header-container,
+      #video-editor-modal-host-header,
+      #video-editor-captions-modal-header
+    ) {
+    padding: 4px 8px;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-width: 0;
+    height: auto;
+    max-width: 100%;
+    max-height: 24dvh;
+    overflow: auto;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytve-editor { overflow: auto; }
+  html[data-ysm] ytve-editor {
+    overflow: auto;
+  }
   html[data-ysm] ytve-editor #panels {
-    flex: 1 0 clamp(116px,30dvh,360px) !important;
-    min-height: 0 !important; height: auto !important; max-height: none !important;
+    flex: 1 0 clamp(116px, 30dvh, 360px) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
   }
-  html[data-ysm] ytve-editor :is(#panel-container,#preview-panel,#preview-wrapper) {
-    min-width: 0; min-height: 0;
+  html[data-ysm]
+    ytve-editor
+    :is(#panel-container, #preview-panel, #preview-wrapper) {
+    min-width: 0;
+    min-height: 0;
   }
-  html[data-ysm] ytve-editor #space-divider { display: none; }
+  html[data-ysm] ytve-editor #space-divider {
+    display: none;
+  }
   html[data-ysm] ytve-editor #timeline-section {
-    flex: 0 1 auto; min-height: 132px; overflow-y: auto; max-height: 44dvh; width: 100%;
+    flex: 0 1 auto;
+    min-height: 132px;
+    overflow-y: auto;
+    max-height: 44dvh;
+    width: 100%;
   }
   html[data-ysm] ytve-toolbar {
-    min-height: 48px; height: auto; padding-inline: 6px; overflow-x: auto;
-    justify-content: start; gap: 8px; scrollbar-width: thin;
+    min-height: 48px;
+    height: auto;
+    padding-inline: 6px;
+    overflow-x: auto;
+    justify-content: start;
+    gap: 8px;
+    scrollbar-width: thin;
   }
-  html[data-ysm] ytve-toolbar :is(#left-controls,#right-controls,#action-buttons) {
-    flex: 0 0 auto; gap: 4px; align-items: center;
+  html[data-ysm]
+    ytve-toolbar
+    :is(#left-controls, #right-controls, #action-buttons) {
+    flex: 0 0 auto;
+    gap: 4px;
+    align-items: center;
   }
-  html[data-ysm] ytve-toolbar #zoom-slider { width: 112px; }
-  html[data-ysm] :is(ytve-audioswap-options-panel,ytve-blur-editor-options-panel,ytve-trim-options-panel,
-    ytve-endscreen-editor-options-panel,ytve-info-cards-editor-options-panel,ytve-captions-editor-options-panel,
-    ytve-captions-editor-transcript-editor,ytve-entrypoint-options-panel,.template-picker-wrapper,ytve-endscreen-template-picker) {
-    min-width: 0; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytve-toolbar #zoom-slider {
+    width: 112px;
   }
-  html[data-ysm] :is(ytve-endscreen-template-picker #cards-row,ytve-endscreen-editor-options-panel .template-picker-wrapper,
-    ytve-captions-editor-options-panel .options-header,ytve-captions-editor-caption-segment-line #row-container,
-    ytve-audioswap-options-panel,ytve-endscreen-editor-options-panel) { overflow: auto; }
-  html[data-ysm] ytve-captions-editor-caption-segment-line .segment-text { min-width: 0; flex: 1; box-sizing: border-box; max-width: 100%; }
-  html[data-ysm] ytve-captions-editor-options-panel tp-yt-iron-list { min-height: 120px; }
-  html[data-ysm] ytve-editor #navigation-menu-container { margin: 0; overflow: auto; flex: none; }
+  html[data-ysm]
+    :is(
+      ytve-audioswap-options-panel,
+      ytve-blur-editor-options-panel,
+      ytve-trim-options-panel,
+      ytve-endscreen-editor-options-panel,
+      ytve-info-cards-editor-options-panel,
+      ytve-captions-editor-options-panel,
+      ytve-captions-editor-transcript-editor,
+      ytve-entrypoint-options-panel,
+      .template-picker-wrapper,
+      ytve-endscreen-template-picker
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    :is(
+      ytve-endscreen-template-picker #cards-row,
+      ytve-endscreen-editor-options-panel .template-picker-wrapper,
+      ytve-captions-editor-options-panel .options-header,
+      ytve-captions-editor-caption-segment-line #row-container,
+      ytve-audioswap-options-panel,
+      ytve-endscreen-editor-options-panel
+    ) {
+    overflow: auto;
+  }
+  html[data-ysm] ytve-captions-editor-caption-segment-line .segment-text {
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  html[data-ysm] ytve-captions-editor-options-panel tp-yt-iron-list {
+    min-height: 120px;
+  }
+  html[data-ysm] ytve-editor #navigation-menu-container {
+    margin: 0;
+    overflow: auto;
+    flex: none;
+  }
 }
 
 @media (max-width: 759px), (max-width: 1023px) and (orientation: portrait) {
-  html[data-ysm] ytve-editor #panels { flex-direction: column; }
+  html[data-ysm] ytve-editor #panels {
+    flex-direction: column;
+  }
   html[data-ysm] ytve-editor #panels #preview-panel {
-    flex: 1 1 0; width: 100%; min-height: 104px;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 104px;
   }
   html[data-ysm] ytve-editor:has(.ysm-options) #panels #panel-container {
-    width: 100%; flex: 0 0 0; min-height: 0; visibility: hidden; transition: none;
+    width: 100%;
+    flex: 0 0 0;
+    min-height: 0;
+    visibility: hidden;
+    transition: none;
   }
-  html[data-ysm] ytve-editor[data-ysm-options] #panels:has(#panel-container > *) {
-    flex-basis: clamp(230px,min(54dvh, var(--ysm-room) - 306px),600px) !important;
+  html[data-ysm]
+    ytve-editor[data-ysm-options]
+    #panels:has(#panel-container > *) {
+    flex-basis: clamp(
+      230px,
+      min(54dvh, var(--ysm-room) - 306px),
+      600px
+    ) !important;
   }
-  html[data-ysm] ytve-editor[data-ysm-options] #panels #panel-container:not(:empty) {
-    flex: 0 1 clamp(126px,28dvh,320px); overflow: auto; visibility: visible;
+  html[data-ysm]
+    ytve-editor[data-ysm-options]
+    #panels
+    #panel-container:not(:empty) {
+    flex: 0 1 clamp(126px, 28dvh, 320px);
+    overflow: auto;
+    visibility: visible;
   }
   html[data-ysm] .ysm-tools {
-    display: flex; align-items: center; flex: none; justify-content: center;
-    padding: 4px 8px; gap: 6px; background: var(--ysm-bg);
+    display: flex;
+    align-items: center;
+    flex: none;
+    justify-content: center;
+    padding: 4px 8px;
+    gap: 6px;
+    background: var(--ysm-bg);
   }
-  html[data-ysm] .ysm-tools :is(.ysm-step,.ysm-options) { display: inline-flex; }
-  html[data-ysm] .ysm-tools .ysm-options { flex: 1; }
+  html[data-ysm] .ysm-tools :is(.ysm-step, .ysm-options) {
+    display: inline-flex;
+  }
+  html[data-ysm] .ysm-tools .ysm-options {
+    flex: 1;
+  }
   html[data-ysm] ytve-editor:not(:has(#panel-container > *)) .ysm-options,
-  html[data-ysm] ytve-editor:not(:has(ytve-keyboard-shortcuts)) .ysm-step { display: none; }
-  html[data-ysm] ytve-editor[is-timeline-hidden] #timeline-section { min-height: 0; }
-  html[data-ysm] ytve-editor[is-timeline-hidden] #panels { flex-grow: 1 !important; }
-
-  html[data-ysm] ytve-captions-editor-modal :is(#secondary-header,.header-content,.header.ytcp-dialog) {
-    height: auto; min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 4px; box-sizing: border-box;
+  html[data-ysm] ytve-editor:not(:has(ytve-keyboard-shortcuts)) .ysm-step {
+    display: none;
   }
-  html[data-ysm] ytve-captions-editor-modal .header.ytcp-dialog { padding: 4px 8px; max-height: 25dvh; overflow: auto; }
-  html[data-ysm] ytve-captions-editor-modal #scrollbar { margin: 0; flex: none; }
-  html[data-ysm] ytve-captions-editor-modal ytve-editor { min-height: 0; flex: 1 1 0; }
-  html[data-ysm] ytve-captions-editor-options-panel :is(.options-header,.options-controls) {
-    flex-wrap: wrap; height: auto; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytve-editor[is-timeline-hidden] #timeline-section {
+    min-height: 0;
+  }
+  html[data-ysm] ytve-editor[is-timeline-hidden] #panels {
+    flex-grow: 1 !important;
+  }
+
+  html[data-ysm]
+    ytve-captions-editor-modal
+    :is(#secondary-header, .header-content, .header.ytcp-dialog) {
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    box-sizing: border-box;
+  }
+  html[data-ysm] ytve-captions-editor-modal .header.ytcp-dialog {
+    padding: 4px 8px;
+    max-height: 25dvh;
+    overflow: auto;
+  }
+  html[data-ysm] ytve-captions-editor-modal #scrollbar {
+    margin: 0;
+    flex: none;
+  }
+  html[data-ysm] ytve-captions-editor-modal ytve-editor {
+    min-height: 0;
+    flex: 1 1 0;
+  }
+  html[data-ysm]
+    ytve-captions-editor-options-panel
+    :is(.options-header, .options-controls) {
+    flex-wrap: wrap;
+    height: auto;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   html[data-ysm] ytve-captions-editor-caption-segment-line .segment {
-    flex-direction: column; gap: 4px;
+    flex-direction: column;
+    gap: 4px;
   }
-  html[data-ysm] ytve-captions-editor-caption-segment-line .segment-timings-container {
-    flex-direction: row; flex-wrap: wrap; height: auto;
+  html[data-ysm]
+    ytve-captions-editor-caption-segment-line
+    .segment-timings-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
   }
 
   /* The absolute welcome panel remains mounted after dismissing it. */
-  html[data-ysm] ytve-warm-welcome { max-width: 100%; overflow: auto; }
-  html[data-ysm] ytve-warm-welcome :is(ytcp-promo-page,.container,img) {
-    width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; height: auto;
+  html[data-ysm] ytve-warm-welcome {
+    max-width: 100%;
+    overflow: auto;
   }
-  html[data-ysm] ytve-app.ready { overflow: auto; }
-  html[data-ysm] ytve-app ytve-editor { flex: 1 1 0; }
-  html[data-ysm] ytve-editor ytve-toolbar { flex-wrap: nowrap; height: 52px; box-sizing: border-box; }
-  html[data-ysm] ytve-app #scrollbar { margin: 0; position: static; flex: none; }
+  html[data-ysm] ytve-warm-welcome :is(ytcp-promo-page, .container, img) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: auto;
+  }
+  html[data-ysm] ytve-app.ready {
+    overflow: auto;
+  }
+  html[data-ysm] ytve-app ytve-editor {
+    flex: 1 1 0;
+  }
+  html[data-ysm] ytve-editor ytve-toolbar {
+    flex-wrap: nowrap;
+    height: 52px;
+    box-sizing: border-box;
+  }
+  html[data-ysm] ytve-app #scrollbar {
+    margin: 0;
+    position: static;
+    flex: none;
+  }
 }
 @media (max-width: 759px), (max-width: 1023px) and (orientation: portrait) {
-  html[data-ysm] ytve-editor:not([data-ysm-options]):has(.ysm-options) #panel-container {
+  html[data-ysm]
+    ytve-editor:not([data-ysm-options]):has(.ysm-options)
+    #panel-container {
     pointer-events: none;
   }
-  html[data-ysm] ytve-editor:not([data-ysm-options]):has(.ysm-options) #panel-container * {
+  html[data-ysm]
+    ytve-editor:not([data-ysm-options]):has(.ysm-options)
+    #panel-container
+    * {
     visibility: hidden;
   }
 }

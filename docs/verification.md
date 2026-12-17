@@ -22,12 +22,12 @@ The **Published** list had 0px of horizontal overflow at 320, 390, 768, and 1024
 
 Line numbers refer to the local copy of `studio/creatorstudio.js`. The code in the live Studio interface may vary by version.
 
-| Situation | Behavior in the saved source |
-| --- | --- |
-| The item is missing from the start | Lines 84954–84956 add the item only if `!_.Vec(Wa)` is true. Line 8736 excludes it when all three conditions hold — `enable_sandbox_fo_display` is enabled, channel retrieval succeeds, and the audience is `SANDBOX_AUDIENCE_SETTING_FOLLOWERS_ONLY`. |
-| The item has no link | Lines 4256 and 84954–84956 omit `anchorUrl` in the content owner dashboard or when the channel ID is unavailable. Line 79618 also excludes disabled items from links. Lines 84974–84976 check visibility conditions and write permissions for **Create** itself. |
+| Situation                          | Behavior in the saved source                                                                                                                                                                                                                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The item is missing from the start | Lines 84954–84956 add the item only if `!_.Vec(Wa)` is true. Line 8736 excludes it when all three conditions hold — `enable_sandbox_fo_display` is enabled, channel retrieval succeeds, and the audience is `SANDBOX_AUDIENCE_SETTING_FOLLOWERS_ONLY`.                                                                      |
+| The item has no link               | Lines 4256 and 84954–84956 omit `anchorUrl` in the content owner dashboard or when the channel ID is unavailable. Line 79618 also excludes disabled items from links. Lines 84974–84976 check visibility conditions and write permissions for **Create** itself.                                                            |
 | Selecting the item closes the menu | Lines 62836–62840, 68261, 68288–68289, and 79560 handle the end of a touch through `tap`, `iron-activate`, and `onSelect`, in that order. At line 79613, an enabled standard item closes the dialog. Only keyboard activation opens the link directly. The selection handler at lines 84980–84981 has no branch for `live`. |
-| The menu becomes hidden | Lines 69284 and 69288 set `opened=false` and `aria-hidden=true`. Lines 69306–69307 schedule rendering. After the closing logic at lines 69749–69750, line 69295 sets `display:none`. |
+| The menu becomes hidden            | Lines 69284 and 69288 set `opened=false` and `aria-hidden=true`. Lines 69306–69307 schedule rendering. After the closing logic at lines 69749–69750, line 69295 sets `display:none`.                                                                                                                                        |
 
 The live interface we checked had a link that opened in the same tab. In the previous version, simulating only the start and end of a touch selected the item and closed the menu, but the page stayed the same. Simulated events alone can't establish when a physical device generates the subsequent click.
 
@@ -46,11 +46,11 @@ In **Real-time performance**, we checked the 48-hour and 60-minute charts, the s
 We used the same simplified HTML, saved CSS, and 844px viewport height as in the [v0.1.6 fixed-width audit](fixed-width-audit.md). Each cell shows the element count before and after the fix for one browser engine. Chromium and WebKit gave identical results.
 
 | Viewport width | Elements wider than the viewport | Elements 0–1px wide |
-| ---: | ---: | ---: |
-| 320px | 41 → 0 | 4 → 0 |
-| 390px | 37 → 0 | 4 → 0 |
-| 768px | 13 → 0 | 0 → 0 |
-| 1024px | 3 → 0 | 0 → 0 |
+| -------------: | -------------------------------: | ------------------: |
+|          320px |                           41 → 0 |               4 → 0 |
+|          390px |                           37 → 0 |               4 → 0 |
+|          768px |                           13 → 0 |               0 → 0 |
+|         1024px |                            3 → 0 |               0 → 0 |
 
 At 390px, the dispute rationale, appeal signature, and counter notification terms each expanded from 0px to 367px. In the Analytics group editor, the search field and selected items now stack vertically. The selected items column expanded from 1px to 390px.
 
@@ -86,12 +86,12 @@ We simulated touch events in the live interface to test tapping a navigation lin
 
 We applied the built script to a temporary signed-in Studio tab and tested mainly at 320px and 390px. We also checked advanced mode at 768px. Coverage varied by screen and viewport width.
 
-| Area | Checks in the live interface |
-| --- | --- |
-| Navigation and video management | Dashboard, expanding video cards, **Show more** in video details, opening and closing editor settings, content widths for claims and clips, and opening and closing Settings |
-| Scheduling | Expanded scheduling under visibility in the video list, opened the calendar, moved to the next month, and canceled |
-| Analytics | Channel and video insights, the advanced mode sidebar, comparison and metric pickers, and the positions of the first column and table body during horizontal scrolling |
-| Subtitles and Create | Navigated from the subtitle list to a video. Simulated touch events to check that subtitle actions appeared and the Create menu stayed open |
-| Channel | Both tabs in Content detection and both in Customization, the audio landing page, music, sound effects, the library, Community, video comments, the monetization overview, and the initial Live Control Room view |
+| Area                            | Checks in the live interface                                                                                                                                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navigation and video management | Dashboard, expanding video cards, **Show more** in video details, opening and closing editor settings, content widths for claims and clips, and opening and closing Settings                                      |
+| Scheduling                      | Expanded scheduling under visibility in the video list, opened the calendar, moved to the next month, and canceled                                                                                                |
+| Analytics                       | Channel and video insights, the advanced mode sidebar, comparison and metric pickers, and the positions of the first column and table body during horizontal scrolling                                            |
+| Subtitles and Create            | Navigated from the subtitle list to a video. Simulated touch events to check that subtitle actions appeared and the Create menu stayed open                                                                       |
+| Channel                         | Both tabs in Content detection and both in Customization, the audio landing page, music, sound effects, the library, Community, video comments, the monetization overview, and the initial Live Control Room view |
 
 Automated tests in Chromium and WebKit cover showing and hiding subtitle inputs and editing tools, taps, short viewports, initial page load, and re-rendering in the single-page app. We haven't tested on physical iPhones, iPads, or Android devices or checked behavior specific to individual userscript managers. Publishing, saving, deleting, actual uploads, creating a live stream, and chat during a live stream also remain untested. For lists with no data, such as the content detection history, we checked the empty state.

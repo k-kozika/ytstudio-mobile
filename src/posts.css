@@ -1,82 +1,200 @@
 /* Viewer posts and channel posts share this table. Studio recalculates the
    inline width (at least the sum of the column minima) on every resize. */
 @media (max-width: 1119px) {
-  html[data-ysm] ytcp-post-section { overflow: visible; }
-  html[data-ysm] :is(.ytcpPostSectionContentHost,.ytcpPostSectionContentStuckToLeftHeader,
-    .ytcpPostSectionContentFooter,.ytcpPostSectionContentBulkActionsCell) {
-    width: 100% !important; min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytcp-post-section {
+    overflow: visible;
+  }
+  html[data-ysm]
+    :is(
+      .ytcpPostSectionContentHost,
+      .ytcpPostSectionContentStuckToLeftHeader,
+      .ytcpPostSectionContentFooter,
+      .ytcpPostSectionContentBulkActionsCell
+    ) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   html[data-ysm] .ytcpPostSectionContentNoContent {
-    margin: 24px var(--ysm-gutter); text-align: center; overflow-wrap: anywhere;
+    margin: 24px var(--ysm-gutter);
+    text-align: center;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] .ytcpPostSectionContentNoContent > * { min-width: 0; max-width: 100%; }
-  html[data-ysm] .ytcpPostSectionContentNoContent > img { height: auto; object-fit: contain; }
-  html[data-ysm] :is(.ytcpPostSectionContentNoContentHeader,.ytcpPostEduDialogEduContentHeader) {
-    font-size: clamp(20px,5.5vw,28px); line-height: 1.35; text-wrap: balance;
+  html[data-ysm] .ytcpPostSectionContentNoContent > * {
+    min-width: 0;
+    max-width: 100%;
   }
-  html[data-ysm] .ytcpPostFilterHost { --filter-icon-margin: 4px; }
-  html[data-ysm] .ytcpPostFilterHost .chip-and-bar { margin: 0; }
-  html[data-ysm] .ytcpPostFilterHost #text-input { flex: 1 1 96px; min-width: 0; }
+  html[data-ysm] .ytcpPostSectionContentNoContent > img {
+    height: auto;
+    object-fit: contain;
+  }
+  html[data-ysm]
+    :is(
+      .ytcpPostSectionContentNoContentHeader,
+      .ytcpPostEduDialogEduContentHeader
+    ) {
+    font-size: clamp(20px, 5.5vw, 28px);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  html[data-ysm] .ytcpPostFilterHost {
+    --filter-icon-margin: 4px;
+  }
+  html[data-ysm] .ytcpPostFilterHost .chip-and-bar {
+    margin: 0;
+  }
+  html[data-ysm] .ytcpPostFilterHost #text-input {
+    flex: 1 1 96px;
+    min-width: 0;
+  }
   html[data-ysm] .ytcpPostSectionContentHeader .opened.ytcp-bulk-actions {
-    height: auto; align-items: center; flex-wrap: wrap;
+    height: auto;
+    align-items: center;
+    flex-wrap: wrap;
   }
-  html[data-ysm] .ytcpPostSectionContentHeader :is(.selection-label,.close-button,.toolbar,.divider).ytcp-bulk-actions {
+  html[data-ysm]
+    .ytcpPostSectionContentHeader
+    :is(.selection-label, .close-button, .toolbar, .divider).ytcp-bulk-actions {
     margin-inline: 4px;
   }
-  html[data-ysm] .ytcpPostSectionContentHeader :is(ytcp-comment-batch-action-bar,.toolbar-wrapper,.toolbar) {
-    min-width: 0; flex-wrap: wrap; height: auto;
+  html[data-ysm]
+    .ytcpPostSectionContentHeader
+    :is(ytcp-comment-batch-action-bar, .toolbar-wrapper, .toolbar) {
+    min-width: 0;
+    flex-wrap: wrap;
+    height: auto;
   }
-  html[data-ysm] .ytcpPostSectionContentFooterContainer { height: auto; }
-  html[data-ysm] .ytcpPostSectionContentFooter { padding-inline: 4px; }
+  html[data-ysm] .ytcpPostSectionContentFooterContainer {
+    height: auto;
+  }
+  html[data-ysm] .ytcpPostSectionContentFooter {
+    padding-inline: 4px;
+  }
 
   /* Keep selection and sorting in the header. The native column names
      provide the labels in each row, including the review reason. */
-  html[data-ysm] .ytcpPostSectionContentTableHeader { height: auto; flex-wrap: wrap; }
-  html[data-ysm] .ytcpPostSectionContentTableHeader .cell-header {
-    flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; max-width: 100%;
-    padding: 0 8px !important; position: static; align-items: center; box-sizing: border-box;
+  html[data-ysm] .ytcpPostSectionContentTableHeader {
+    height: auto;
+    flex-wrap: wrap;
   }
-  html[data-ysm] .ytcpPostSectionContentTableHeader .cell-header:not(.tablecell-selection,.sortable):not(:has(button,[role=button])) {
+  html[data-ysm] .ytcpPostSectionContentTableHeader .cell-header {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100%;
+    padding: 0 8px !important;
+    position: static;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    .ytcpPostSectionContentTableHeader
+    .cell-header:not(.tablecell-selection, .sortable):not(
+      :has(button, [role="button"])
+    ) {
     display: none;
   }
   html[data-ysm] .ytcpPostRowRowContainer {
-    display: flex; flex-wrap: wrap; height: auto; padding: 12px var(--ysm-gutter);
-    box-sizing: border-box; row-gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px var(--ysm-gutter);
+    box-sizing: border-box;
+    row-gap: 8px;
   }
   html[data-ysm] .ytcpPostRowRowContainer > .cell-body {
-    flex: 1 1 50% !important; min-width: 0 !important; width: auto !important; max-width: 100% !important;
-    position: static !important; transform: none; margin: 0; padding: 0 !important; height: auto;
-    box-sizing: border-box; overflow-wrap: anywhere; white-space: normal;
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    position: static !important;
+    transform: none;
+    margin: 0;
+    padding: 0 !important;
+    height: auto;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
-  html[data-ysm] .ytcpPostRowRowContainer > .cell-body:not(.tablecell-post,.tablecell-selection) {
-    display: block; padding-inline-end: 6px !important; text-align: start;
+  html[data-ysm]
+    .ytcpPostRowRowContainer
+    > .cell-body:not(.tablecell-post, .tablecell-selection) {
+    display: block;
+    padding-inline-end: 6px !important;
+    text-align: start;
   }
-  html[data-ysm] .ytcpPostRowRowContainer > .cell-body[data-ysm-label]:not(.tablecell-post,.tablecell-selection)::before {
-    content: attr(data-ysm-label); display: block; font-size: 13px; line-height: 1.4;
+  html[data-ysm]
+    .ytcpPostRowRowContainer
+    > .cell-body[data-ysm-label]:not(
+      .tablecell-post,
+      .tablecell-selection
+    )::before {
+    content: attr(data-ysm-label);
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--ytcp-text-secondary);
   }
-  html[data-ysm] .ytcpPostRowRowContainer > .tablecell-review-reason { flex-basis: 100% !important; }
-  html[data-ysm] .ytcpPostRowRowContainer > .tablecell-selection { flex: 0 0 40px !important; }
-  html[data-ysm] .ytcpPostRowRowContainer > .cell-body.tablecell-post {
-    flex: 1 1 calc(100% - 40px) !important; display: grid; grid-template-columns: auto minmax(0,1fr);
-    gap: 8px; align-items: start;
+  html[data-ysm] .ytcpPostRowRowContainer > .tablecell-review-reason {
+    flex-basis: 100% !important;
   }
-  html[data-ysm] .ytcpPostRowPostDetails { display: contents; }
-  html[data-ysm] .ytcpPostRowPostThumbnail { margin: 0; }
-  html[data-ysm] .ytcpPostRowPostThumbnail .ytcpPostRowThumbnail { width: clamp(80px,25vw,120px); }
+  html[data-ysm] .ytcpPostRowRowContainer > .tablecell-selection {
+    flex: 0 0 40px !important;
+  }
+  html[data-ysm] .ytcpPostRowRowContainer > .cell-body.tablecell-post {
+    flex: 1 1 calc(100% - 40px) !important;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+  html[data-ysm] .ytcpPostRowPostDetails {
+    display: contents;
+  }
+  html[data-ysm] .ytcpPostRowPostThumbnail {
+    margin: 0;
+  }
+  html[data-ysm] .ytcpPostRowPostThumbnail .ytcpPostRowThumbnail {
+    width: clamp(80px, 25vw, 120px);
+  }
   html[data-ysm] .ytcpPostRowRowContainer .ytcpPostRowPostContentTextContainer {
-    display: block; min-width: 0; margin: 0; padding: 0; height: auto;
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    height: auto;
   }
   html[data-ysm] .ytcpPostRowRowContainer .ytcpPostRowPostContentText {
-    display: block; max-height: none; overflow-wrap: anywhere;
+    display: block;
+    max-height: none;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] .ytcpPostRowRowContainer :is(.ytcpPostRowPostActionsContainer,.ytcpPostRowFindSimilarNudgeContainer) {
-    grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; height: auto; margin: 0; max-width: 100%;
+  html[data-ysm]
+    .ytcpPostRowRowContainer
+    :is(
+      .ytcpPostRowPostActionsContainer,
+      .ytcpPostRowFindSimilarNudgeContainer
+    ) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    height: auto;
+    margin: 0;
+    max-width: 100%;
   }
-  html[data-ysm] :is(.ytcpPostRowPostAction,.ytcpPostRowPostActionButton) { margin: 0; }
-  html[data-ysm] .ytcpPostRowPostActionsContainer button { min-width: 44px; min-height: 44px; }
+  html[data-ysm] :is(.ytcpPostRowPostAction, .ytcpPostRowPostActionButton) {
+    margin: 0;
+  }
+  html[data-ysm] .ytcpPostRowPostActionsContainer button {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 @media (max-width: 1119px) and (max-height: 480px) {
-  html[data-ysm] .ytcpPostSectionContentHeader { position: static; }
+  html[data-ysm] .ytcpPostSectionContentHeader {
+    position: static;
+  }
 }

@@ -1,110 +1,276 @@
 @media (max-width: 1023px) {
-  html[data-ysm] :is(ytcp-rss-ingestion-dialog,ytcp-rss-welcome-dialog)
-      :is(.header,.step-content,.widget-content,.content-subtitle,.info-column-content,.text-column-content,
-          .episode-import-column,.input,.input-container,.two-column-content,.content-input-container,.detail-container,img) {
-    box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+  html[data-ysm]
+    :is(ytcp-rss-ingestion-dialog, ytcp-rss-welcome-dialog)
+    :is(
+      .header,
+      .step-content,
+      .widget-content,
+      .content-subtitle,
+      .info-column-content,
+      .text-column-content,
+      .episode-import-column,
+      .input,
+      .input-container,
+      .two-column-content,
+      .content-input-container,
+      .detail-container,
+      img
+    ) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] ytcp-rss-ingestion-dialog :is(.two-column-content,.detail-container) {
-    width: 100%; flex-direction: column; gap: 12px;
+  html[data-ysm]
+    ytcp-rss-ingestion-dialog
+    :is(.two-column-content, .detail-container) {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
   }
-  html[data-ysm] ytcp-rss-ingestion-dialog :is(.header,.dialog-buttons,.step-content,.content-input-container) {
-    padding-inline: var(--ysm-gutter); flex-wrap: wrap; height: auto;
+  html[data-ysm]
+    ytcp-rss-ingestion-dialog
+    :is(.header, .dialog-buttons, .step-content, .content-input-container) {
+    padding-inline: var(--ysm-gutter);
+    flex-wrap: wrap;
+    height: auto;
   }
   html[data-ysm] .ytcpRssIngestionSettingsHost {
-    --ytcp-paid-promotion-container-width: 100%; --ytcp-rss-episode-import-container-max-width: 100%;
+    --ytcp-paid-promotion-container-width: 100%;
+    --ytcp-rss-episode-import-container-max-width: 100%;
     --ytcp-rss-episode-import-from-publish-date-max-width: 100%;
   }
-  html[data-ysm] :is(.ytciFeedPromptBoxHost,.ytciFeedPromptBoxCompactHost,.ytciPitchDialogPitchPoint,
-      .ytciPitchDialogIllustration,.ytciFeedStyleSwitcherPopupContainer,.contentInspirationYtciSavedGridMessageContainer,
-      .contentInspirationYtciSpotlightLoadingRow2,.contentInspirationYtciFeedLoadingImageContainer,
-      .contentInspirationYtciFeedLoadingText,.contentInspirationYtciFeedMainstageNoAccessIllustration) {
-    max-width: min(100%,var(--ysm-width)); min-width: 0; box-sizing: border-box; overflow-wrap: anywhere;
+  html[data-ysm]
+    :is(
+      .ytciFeedPromptBoxHost,
+      .ytciFeedPromptBoxCompactHost,
+      .ytciPitchDialogPitchPoint,
+      .ytciPitchDialogIllustration,
+      .ytciFeedStyleSwitcherPopupContainer,
+      .contentInspirationYtciSavedGridMessageContainer,
+      .contentInspirationYtciSpotlightLoadingRow2,
+      .contentInspirationYtciFeedLoadingImageContainer,
+      .contentInspirationYtciFeedLoadingText,
+      .contentInspirationYtciFeedMainstageNoAccessIllustration
+    ) {
+    max-width: min(100%, var(--ysm-width));
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] :is(.ytciPitchDialogHost,.ytciFeedPromptBoxHost,.ytciFeedStyleSwitcherPopupContainer) {
-    padding: var(--ysm-gutter); max-height: var(--ysm-room); overflow: auto;
+  html[data-ysm]
+    :is(
+      .ytciPitchDialogHost,
+      .ytciFeedPromptBoxHost,
+      .ytciFeedStyleSwitcherPopupContainer
+    ) {
+    padding: var(--ysm-gutter);
+    max-height: var(--ysm-room);
+    overflow: auto;
   }
-  html[data-ysm] :is(.ytciPitchDialogIntroduction,.ytciPitchDialogPitchPoint,
-      .ytciPitchDialogPitchItroductionButtons,.contentInspirationYtciFeedNavigationRow,.contentInspirationYtciFeedNavigationBar) {
-    flex-wrap: wrap; gap: 8px;
+  html[data-ysm]
+    :is(
+      .ytciPitchDialogIntroduction,
+      .ytciPitchDialogPitchPoint,
+      .ytciPitchDialogPitchItroductionButtons,
+      .contentInspirationYtciFeedNavigationRow,
+      .contentInspirationYtciFeedNavigationBar
+    ) {
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  html[data-ysm] .ytciPitchDialogPitchPointText { min-width: 0; flex: 1 1 212px; }
-  html[data-ysm] .ytciPitchDialogIllustration { height: auto; }
+  html[data-ysm] .ytciPitchDialogPitchPointText {
+    min-width: 0;
+    flex: 1 1 212px;
+  }
+  html[data-ysm] .ytciPitchDialogIllustration {
+    height: auto;
+  }
 
   /* Live setup, duplicates, highlights and the post-stream summary are
      standalone renderers. Some are placed directly in an iron overlay. */
-  html[data-ysm] :is(ytls-duplicate-broadcast-renderer,ytls-ingestion-management-renderer,
-      ytls-ingestion-setup-renderer,ytls-live-highlight-editor-renderer,ytls-stream-endscreen-renderer,
-      ytls-confirm-broadcast-setup-renderer,#dialog-content.ytls-confirm-dialog-renderer,
-      #container.ytls-live-dashboard-error-renderer,.ytlsWebcamOverflowMenuPopover,.ytlsWebcamLobbySettingsColumn,
-      .ytlsCommentaryVolumeControlHost,.ytlsSharePopoverContent,.health-status-tooltip.ytls-stream-health-message-box,
-      .ytlsLobbyStreamSettingsHost) {
-    min-width: 0; max-width: min(100%,var(--ysm-width)); max-height: var(--ysm-room);
-    box-sizing: border-box; overflow: auto; overflow-wrap: anywhere;
+  html[data-ysm]
+    :is(
+      ytls-duplicate-broadcast-renderer,
+      ytls-ingestion-management-renderer,
+      ytls-ingestion-setup-renderer,
+      ytls-live-highlight-editor-renderer,
+      ytls-stream-endscreen-renderer,
+      ytls-confirm-broadcast-setup-renderer,
+      #dialog-content.ytls-confirm-dialog-renderer,
+      #container.ytls-live-dashboard-error-renderer,
+      .ytlsWebcamOverflowMenuPopover,
+      .ytlsWebcamLobbySettingsColumn,
+      .ytlsCommentaryVolumeControlHost,
+      .ytlsSharePopoverContent,
+      .health-status-tooltip.ytls-stream-health-message-box,
+      .ytlsLobbyStreamSettingsHost
+    ) {
+    min-width: 0;
+    max-width: min(100%, var(--ysm-width));
+    max-height: var(--ysm-room);
+    box-sizing: border-box;
+    overflow: auto;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] :is(ytls-duplicate-broadcast-renderer,ytls-ingestion-management-renderer,
-      ytls-ingestion-setup-renderer,ytls-live-highlight-editor-renderer)
-      :is(#button-container,#streams-list,#advanced-controls,#bottom-buttons,#time-range-controls,#timestamp-input,
-        #timestamp-controls,#footer,#content,#header,#text,#dropdown-container,#broadcasts-button) {
-    max-width: 100%; min-width: 0; padding-inline: var(--ysm-gutter); flex-wrap: wrap;
-    box-sizing: border-box; height: auto; flex-shrink: 0;
+  html[data-ysm]
+    :is(
+      ytls-duplicate-broadcast-renderer,
+      ytls-ingestion-management-renderer,
+      ytls-ingestion-setup-renderer,
+      ytls-live-highlight-editor-renderer
+    )
+    :is(
+      #button-container,
+      #streams-list,
+      #advanced-controls,
+      #bottom-buttons,
+      #time-range-controls,
+      #timestamp-input,
+      #timestamp-controls,
+      #footer,
+      #content,
+      #header,
+      #text,
+      #dropdown-container,
+      #broadcasts-button
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: var(--ysm-gutter);
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    height: auto;
+    flex-shrink: 0;
   }
-  html[data-ysm] :is(ytls-dropdown-renderer,ytls-closed-captions-settings-renderer,
-      ytls-duplicate-broadcast-renderer) tp-yt-paper-listbox {
-    min-width: 0; max-width: min(100%,var(--ysm-width) - 24px); box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytls-dropdown-renderer,
+      ytls-closed-captions-settings-renderer,
+      ytls-duplicate-broadcast-renderer
+    )
+    tp-yt-paper-listbox {
+    min-width: 0;
+    max-width: min(100%, var(--ysm-width) - 24px);
+    box-sizing: border-box;
   }
   html[data-ysm] ytls-live-highlight-editor-renderer {
-    --ytls-dropdown-listbox-width: min(632px,var(--ysm-width) - 48px);
+    --ytls-dropdown-listbox-width: min(632px, var(--ysm-width) - 48px);
   }
   html[data-ysm] ytls-live-highlight-editor-renderer #preview-player {
-    width: min(456px,100%); height: auto; aspect-ratio: 16/9;
+    width: min(456px, 100%);
+    height: auto;
+    aspect-ratio: 16/9;
   }
   /* Studio reads timeline.offsetWidth for zoom and marker coordinates. */
-  html[data-ysm] ytls-input-time-range-renderer { max-width: 100%; min-width: 0; flex-shrink: 0; }
+  html[data-ysm] ytls-input-time-range-renderer {
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+  }
   html[data-ysm] ytls-input-time-range-renderer #scroll-area {
-    left: 12px; width: calc(100% - 24px);
+    left: 12px;
+    width: calc(100% - 24px);
   }
-  html[data-ysm] ytls-input-time-range-renderer #timeline { width: 100%; }
-  html[data-ysm] ytls-input-time-range-renderer ytls-live-highlight-marker { touch-action: none; }
-  html[data-ysm] ytls-stream-endscreen-renderer :is(#endscreen-container,#stream-stats,#react-count-banner,
-      #thumbnail-container,#thumbnail-image) {
-    min-width: 0; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytls-input-time-range-renderer #timeline {
+    width: 100%;
   }
-  html[data-ysm] ytls-stream-endscreen-renderer :is(#thumbnail-container,#thumbnail-image) {
-    height: auto; aspect-ratio: 16/9;
+  html[data-ysm] ytls-input-time-range-renderer ytls-live-highlight-marker {
+    touch-action: none;
+  }
+  html[data-ysm]
+    ytls-stream-endscreen-renderer
+    :is(
+      #endscreen-container,
+      #stream-stats,
+      #react-count-banner,
+      #thumbnail-container,
+      #thumbnail-image
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    ytls-stream-endscreen-renderer
+    :is(#thumbnail-container, #thumbnail-image) {
+    height: auto;
+    aspect-ratio: 16/9;
   }
   html[data-ysm] ytls-stream-endscreen-renderer #stream-stats {
-    grid-template-columns: repeat(auto-fit,minmax(min(125px,100%),1fr)); gap: 10px; padding: var(--ysm-gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+    gap: 10px;
+    padding: var(--ysm-gutter);
   }
 }
 @media (max-width: 719px) {
-  html[data-ysm] :is(.ytlsWebcamLobbyHost,.ytlsWebcamLobbyBody,.ytlsWebcamOverflowMenuPopoverContent) {
-    flex-direction: column; overflow: auto;
+  html[data-ysm]
+    :is(
+      .ytlsWebcamLobbyHost,
+      .ytlsWebcamLobbyBody,
+      .ytlsWebcamOverflowMenuPopoverContent
+    ) {
+    flex-direction: column;
+    overflow: auto;
   }
-  html[data-ysm] :is(.ytlsWebcamLobbySettingsColumn,.ytlsWebcamLobbyPreviewColumn) {
-    flex: none; width: 100%; max-height: none;
+  html[data-ysm]
+    :is(.ytlsWebcamLobbySettingsColumn, .ytlsWebcamLobbyPreviewColumn) {
+    flex: none;
+    width: 100%;
+    max-height: none;
   }
-  html[data-ysm] :is(.ytlsWebcamActionsMainActions,.ytlsWebcamActionsActions) {
-    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  html[data-ysm] :is(.ytlsWebcamActionsMainActions, .ytlsWebcamActionsActions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
   }
 }
 
 /* The PDF version has a separate layout with physical units. */
 @media screen and (max-width: 1279px) {
-  html[data-ysm] yta-media-kit-dialog:not([display-mode=PDF]) :is(.content,.left-section,
-      .right-section,.channel-overview-container,.media-kit-explanation,.media-kit-actions,.buttons-right) {
-    min-width: 0; max-width: 100%; flex-wrap: wrap; box-sizing: border-box; overflow-wrap: anywhere;
+  html[data-ysm]
+    yta-media-kit-dialog:not([display-mode="PDF"])
+    :is(
+      .content,
+      .left-section,
+      .right-section,
+      .channel-overview-container,
+      .media-kit-explanation,
+      .media-kit-actions,
+      .buttons-right
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] yta-media-kit-dialog:not([display-mode=PDF]) .content {
-    margin: var(--ysm-gutter); width: auto;
+  html[data-ysm] yta-media-kit-dialog:not([display-mode="PDF"]) .content {
+    margin: var(--ysm-gutter);
+    width: auto;
   }
-  html[data-ysm] yta-media-kit-dialog:not([display-mode=PDF]) .media-kit-actions {
-    padding: var(--ysm-gutter); gap: 8px;
+  html[data-ysm]
+    yta-media-kit-dialog:not([display-mode="PDF"])
+    .media-kit-actions {
+    padding: var(--ysm-gutter);
+    gap: 8px;
   }
-  html[data-ysm] yta-media-kit-dialog:not([display-mode=PDF]) :is(.layout,.horizontal):has(> .left-section) {
+  html[data-ysm]
+    yta-media-kit-dialog:not([display-mode="PDF"])
+    :is(.layout, .horizontal):has(> .left-section) {
     flex-direction: column;
   }
-  html[data-ysm] yta-media-kit-dialog:not([display-mode=PDF]) :is(.left-section,.right-section) {
-    width: 100%; flex: none; padding: 0;
+  html[data-ysm]
+    yta-media-kit-dialog:not([display-mode="PDF"])
+    :is(.left-section, .right-section) {
+    width: 100%;
+    flex: none;
+    padding: 0;
   }
-  html[data-ysm] .ytasPressKitSectionHost { min-width: 0; max-width: 100%; overflow: auto; }
+  html[data-ysm] .ytasPressKitSectionHost {
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto;
+  }
 }

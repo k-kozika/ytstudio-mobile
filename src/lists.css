@@ -1,150 +1,445 @@
 /* Studio writes scrollParent.clientWidth and column minima as inline styles.
    Constrain the page, then reflow the cells with their native controls. */
 @media (max-width: 1023px) {
-  html[data-ysm] :is(ytcr-management-page,ytcr-management-section,ytcr-likeness-section,
-    ytgn-channel-translations-section,ytgn-channel-translations-list,ytgn-video-translations-list,
-    ytcp-channel-editing-section) {
-    min-width: 0 !important; width: 100% !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytcr-management-page,
+      ytcr-management-section,
+      ytcr-likeness-section,
+      ytgn-channel-translations-section,
+      ytgn-channel-translations-list,
+      ytgn-video-translations-list,
+      ytcp-channel-editing-section
+    ) {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytcr-management-page,ytgn-channel-translations-section,ytcp-channel-editing-section)
-    :is(#sticky-header,#left-fixed-width-sticky-header,#chips,ytcp-primary-action-bar,.wrapper,
-    ytcp-table-footer,.footer-container,.pages,ytcr-history-table,ytcc-archive-table,
-    ytcc-discovered-tab,ytcc-message-table,ytcr-likeness-onboarding-section,.content-message,
-    .message-text,.message-small-text,.cmtOptInText) {
-    max-width: 100% !important; min-width: 0 !important; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytcr-management-page,
+      ytgn-channel-translations-section,
+      ytcp-channel-editing-section
+    )
+    :is(
+      #sticky-header,
+      #left-fixed-width-sticky-header,
+      #chips,
+      ytcp-primary-action-bar,
+      .wrapper,
+      ytcp-table-footer,
+      .footer-container,
+      .pages,
+      ytcr-history-table,
+      ytcc-archive-table,
+      ytcc-discovered-tab,
+      ytcc-message-table,
+      ytcr-likeness-onboarding-section,
+      .content-message,
+      .message-text,
+      .message-small-text,
+      .cmtOptInText
+    ) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytcr-management-page :is(.content-message,.cmtOptIn,.ytcrLikenessHistoryTabEmptyStateContainer) {
-    width: 100%; margin: 24px auto; padding: 0 var(--ysm-gutter); overflow-wrap: anywhere;
+  html[data-ysm]
+    ytcr-management-page
+    :is(
+      .content-message,
+      .cmtOptIn,
+      .ytcrLikenessHistoryTabEmptyStateContainer
+    ) {
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 var(--ysm-gutter);
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] ytcr-management-page :is(img,svg,.checkbox-container,.video-container,.video-lockup-details) {
-    max-width: 100%; object-fit: contain;
+  html[data-ysm]
+    ytcr-management-page
+    :is(
+      img,
+      svg,
+      .checkbox-container,
+      .video-container,
+      .video-lockup-details
+    ) {
+    max-width: 100%;
+    object-fit: contain;
   }
-  html[data-ysm] ytcr-management-page :is(.chips-header,.chip-bar,.filters,ytcp-static-chip-bar) {
-    flex-wrap: wrap; height: auto; gap: 6px; min-width: 0;
+  html[data-ysm]
+    ytcr-management-page
+    :is(.chips-header, .chip-bar, .filters, ytcp-static-chip-bar) {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    min-width: 0;
   }
-  html[data-ysm] ytcr-management-page #chips { padding: 8px var(--ysm-gutter); position: static; }
-  html[data-ysm] ytcr-management-page .right-button-wrapper { margin: 0; }
-  html[data-ysm] :is(ytcp-channel-editing-section,ytgn-channel-translations-section,ytcr-management-page)
-    ytcp-primary-action-bar { padding: 0 6px; }
-  html[data-ysm] :is(ytcp-channel-editing-section,ytgn-channel-translations-section,ytcr-management-page)
-    .wrapper.ytcp-primary-action-bar { padding: 0; width: 100%; }
-  html[data-ysm] ytcp-channel-editing-section :is(ytcp-sticky-header,ytcp-primary-action-bar,
-    .wrapper.ytcp-primary-action-bar,.ytcpPrimaryActionBarWrapper) {
-    height: auto !important; min-width: 0; flex-wrap: wrap; --ytcp-primary-action-bar-height: auto;
+  html[data-ysm] ytcr-management-page #chips {
+    padding: 8px var(--ysm-gutter);
+    position: static;
   }
-  html[data-ysm] ytcp-channel-editing-section :is(.primary.ytcp-primary-action-bar,.ytcpPrimaryActionBarPrimary,
-    [slot=secondary],.ytcpPrimaryActionBarSecondary,.wrapper.ytcp-primary-action-bar > div) {
-    flex: 1 0 100%; width: 100%; min-width: 0; max-width: 100%; position: static; box-sizing: border-box;
+  html[data-ysm] ytcr-management-page .right-button-wrapper {
+    margin: 0;
   }
-  html[data-ysm] ytcp-channel-editing-section :is(.wrapper > [slot=secondary],
-    .wrapper.ytcp-primary-action-bar > div:has(#publish-button),.ytcpPrimaryActionBarSecondary) {
-    display: flex; flex-wrap: wrap; justify-content: end; align-items: center; padding-block: 6px; gap: 4px;
+  html[data-ysm]
+    :is(
+      ytcp-channel-editing-section,
+      ytgn-channel-translations-section,
+      ytcr-management-page
+    )
+    ytcp-primary-action-bar {
+    padding: 0 6px;
   }
-  html[data-ysm] ytcp-channel-editing-section :is(#publish-button,#discard-changes-button) { margin: 0; }
-  html[data-ysm] ytcp-channel-editing-section :is(.ytcpBannerUploadContent,.ytcpBannerUploadButtonLayer,
-    .ytcpBannerUploadVideoTimestampContainer) { flex-wrap: wrap; gap: 8px; }
-  html[data-ysm] ytcp-channel-editing-section :is(.ytcpBannerUploadPreview,.ytcpBannerUploadInstructions,
-    .ytcpBannerUploadAnimatedBannerSection,.ytcpBannerUploadButtonLayer,.tab-content,.section) {
-    min-width: 0; max-width: 100%; margin-inline: 0; box-sizing: border-box;
+  html[data-ysm]
+    :is(
+      ytcp-channel-editing-section,
+      ytgn-channel-translations-section,
+      ytcr-management-page
+    )
+    .wrapper.ytcp-primary-action-bar {
+    padding: 0;
+    width: 100%;
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page) :is(ytcp-sticky-header,
-    #footer-container,#footer,ytcp-table-footer) { height: auto; max-width: 100%; position: static; }
-  html[data-ysm] ytgn-channel-translations-list { overflow: visible; }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
-    :is(ytcp-table-header,ytcp-table-footer) {
-    display: flex; flex-wrap: wrap; align-items: center; height: auto; min-height: 40px;
-    max-width: 100%; min-width: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(
+      ytcp-sticky-header,
+      ytcp-primary-action-bar,
+      .wrapper.ytcp-primary-action-bar,
+      .ytcpPrimaryActionBarWrapper
+    ) {
+    height: auto !important;
+    min-width: 0;
+    flex-wrap: wrap;
+    --ytcp-primary-action-bar-height: auto;
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
-    ytcp-table-header .cell-header {
-    position: static; padding: 0 8px !important; height: 44px;
-    min-width: 0 !important; width: auto !important; flex: 0 1 auto !important;
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(
+      .primary.ytcp-primary-action-bar,
+      .ytcpPrimaryActionBarPrimary,
+      [slot="secondary"],
+      .ytcpPrimaryActionBarSecondary,
+      .wrapper.ytcp-primary-action-bar > div
+    ) {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    position: static;
+    box-sizing: border-box;
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
-    :is(#row-container,.cell-body,tbody,table) {
-    max-width: 100%; min-width: 0 !important; box-sizing: border-box;
-    height: auto !important; position: static;
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(
+      .wrapper > [slot="secondary"],
+      .wrapper.ytcp-primary-action-bar > div:has(#publish-button),
+      .ytcpPrimaryActionBarSecondary
+    ) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    align-items: center;
+    padding-block: 6px;
+    gap: 4px;
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(#publish-button, #discard-changes-button) {
+    margin: 0;
+  }
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(
+      .ytcpBannerUploadContent,
+      .ytcpBannerUploadButtonLayer,
+      .ytcpBannerUploadVideoTimestampContainer
+    ) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html[data-ysm]
+    ytcp-channel-editing-section
+    :is(
+      .ytcpBannerUploadPreview,
+      .ytcpBannerUploadInstructions,
+      .ytcpBannerUploadAnimatedBannerSection,
+      .ytcpBannerUploadButtonLayer,
+      .tab-content,
+      .section
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    :is(ytgn-channel-translations-list, ytcr-management-page)
+    :is(ytcp-sticky-header, #footer-container, #footer, ytcp-table-footer) {
+    height: auto;
+    max-width: 100%;
+    position: static;
+  }
+  html[data-ysm] ytgn-channel-translations-list {
+    overflow: visible;
+  }
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
+    :is(ytcp-table-header, ytcp-table-footer) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    min-height: 40px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
+    ytcp-table-header
+    .cell-header {
+    position: static;
+    padding: 0 8px !important;
+    height: 44px;
+    min-width: 0 !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+  }
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
+    :is(#row-container, .cell-body, tbody, table) {
+    max-width: 100%;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    height: auto !important;
+    position: static;
+  }
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
     #row-container {
-    display: grid; grid-template-columns: minmax(0,1fr); gap: 4px;
-    padding: 8px var(--ysm-gutter); border-bottom: 1px solid var(--ysm-line);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 8px var(--ysm-gutter);
+    border-bottom: 1px solid var(--ysm-line);
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
-    #row-container > .cell-body {
-    width: 100% !important; padding: 0 !important; margin: 0; display: flex;
-    gap: 8px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere;
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
+    #row-container
+    > .cell-body {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] :is(ytgn-channel-translations-list,ytcr-management-page,ytgn-video-translations-list)
-    .cell-body[data-ysm-label]:not(.tablecell-video,.tablecell-language,.tablecell-selection)::before {
-    content: attr(data-ysm-label); color: var(--ytcp-text-secondary); font-size: 13px;
-    flex: 0 1 30%; line-height: 1.4;
+  html[data-ysm]
+    :is(
+      ytgn-channel-translations-list,
+      ytcr-management-page,
+      ytgn-video-translations-list
+    )
+    .cell-body[data-ysm-label]:not(
+      .tablecell-video,
+      .tablecell-language,
+      .tablecell-selection
+    )::before {
+    content: attr(data-ysm-label);
+    color: var(--ytcp-text-secondary);
+    font-size: 13px;
+    flex: 0 1 30%;
+    line-height: 1.4;
   }
-  html[data-ysm] ytgn-video-row :is(#languages-count,#last-modified) { height: auto; padding: 2px 0; }
-  html[data-ysm] ytgn-video-row :is(ytcp-video-list-cell-video,.right-section,.video-title-wrapper,#video-title) {
-    max-width: 100%; min-width: 0; height: auto; white-space: normal; overflow-wrap: anywhere;
+  html[data-ysm] ytgn-video-row :is(#languages-count, #last-modified) {
+    height: auto;
+    padding: 2px 0;
   }
-  html[data-ysm] ytgn-video-row .right-section { flex: 1; padding-inline-start: 8px; }
-  html[data-ysm] ytgn-video-row #video-title { max-height: none; }
-  html[data-ysm] ytgn-video-translations-list :is(table,tbody,ytgn-video-translation-row) {
-    display: block; width: 100%;
+  html[data-ysm]
+    ytgn-video-row
+    :is(
+      ytcp-video-list-cell-video,
+      .right-section,
+      .video-title-wrapper,
+      #video-title
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] ytgn-video-translation-row .cell-body > * { flex: 1 1 138px; min-width: 0; }
-  html[data-ysm] ytgn-video-translation-hover-cell :is(#cell-container,.hover-items-container,.hover-items-container-2) {
-    flex-wrap: wrap; min-width: 0; max-width: 100%;
+  html[data-ysm] ytgn-video-row .right-section {
+    flex: 1;
+    padding-inline-start: 8px;
+  }
+  html[data-ysm] ytgn-video-row #video-title {
+    max-height: none;
+  }
+  html[data-ysm]
+    ytgn-video-translations-list
+    :is(table, tbody, ytgn-video-translation-row) {
+    display: block;
+    width: 100%;
+  }
+  html[data-ysm] ytgn-video-translation-row .cell-body > * {
+    flex: 1 1 138px;
+    min-width: 0;
+  }
+  html[data-ysm]
+    ytgn-video-translation-hover-cell
+    :is(#cell-container, .hover-items-container, .hover-items-container-2) {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
   /* Let the entire status field reveal the actions, including a lone dash. */
-  html[data-ysm] ytgn-video-translation-cell-captions :is(.captions-hover-cell-container,#cell-container) {
-    width: 100%; min-width: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytgn-video-translation-cell-captions
+    :is(.captions-hover-cell-container, #cell-container) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytgn-video-translation-cell-captions .hover-items-container { gap: 8px; }
+  html[data-ysm] ytgn-video-translation-cell-captions .hover-items-container {
+    gap: 8px;
+  }
   html[data-ysm] ytgn-editor-dialog .ytgn-editor-dialog-columns-container {
-    flex-direction: column; overflow-y: auto;
+    flex-direction: column;
+    overflow-y: auto;
   }
-  html[data-ysm] ytgn-editor-dialog .ytgn-editor-dialog-transcript-container { flex: 1 0 180px; }
-  html[data-ysm] ytgn-editor-dialog .ytgn-editor-dialog-video-content-container {
-    min-width: 0; width: 100%; padding: 6px; max-height: 36dvh; overflow-y: auto;
+  html[data-ysm] ytgn-editor-dialog .ytgn-editor-dialog-transcript-container {
+    flex: 1 0 180px;
+  }
+  html[data-ysm]
+    ytgn-editor-dialog
+    .ytgn-editor-dialog-video-content-container {
+    min-width: 0;
+    width: 100%;
+    padding: 6px;
+    max-height: 36dvh;
+    overflow-y: auto;
   }
 
-  html[data-ysm] ytcp-video-watermark-upload :is(.content,.button-layer) {
-    flex-wrap: wrap; gap: 8px;
+  html[data-ysm] ytcp-video-watermark-upload :is(.content, .button-layer) {
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  html[data-ysm] ytcp-video-watermark-upload :is(.preview,.instructions,#watermark-preview-container) {
-    max-width: 100%; margin-inline: 0; min-width: 0;
+  html[data-ysm]
+    ytcp-video-watermark-upload
+    :is(.preview, .instructions, #watermark-preview-container) {
+    max-width: 100%;
+    margin-inline: 0;
+    min-width: 0;
   }
-  html[data-ysm] ytcp-channel-link-item :is(.ytcpChannelLinkItemContainer,
-    .ytcpChannelLinkItemTitleContainer,.ytcpChannelLinkItemUrlContainer,ytcp-form-input-container) {
-    min-width: 0; margin: 0; max-width: 100%; box-sizing: border-box; flex-basis: auto;
+  html[data-ysm]
+    ytcp-channel-link-item
+    :is(
+      .ytcpChannelLinkItemContainer,
+      .ytcpChannelLinkItemTitleContainer,
+      .ytcpChannelLinkItemUrlContainer,
+      ytcp-form-input-container
+    ) {
+    min-width: 0;
+    margin: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-basis: auto;
   }
-  html[data-ysm] .ytcpChannelLinkItemContainer { flex-direction: column; gap: 6px; }
-  html[data-ysm] ytgn-video-row #row-container > :is(.tablecell-languages,.tablecell-modified) {
+  html[data-ysm] .ytcpChannelLinkItemContainer {
+    flex-direction: column;
+    gap: 6px;
+  }
+  html[data-ysm]
+    ytgn-video-row
+    #row-container
+    > :is(.tablecell-languages, .tablecell-modified) {
     flex-direction: row;
   }
-  html[data-ysm] ytgn-video-translations-list .cell-header h3:has(#language-header-name) {
+  html[data-ysm]
+    ytgn-video-translations-list
+    .cell-header
+    h3:has(#language-header-name) {
     min-width: max-content;
   }
   html[data-ysm] ytcp-table-footer {
-    height: auto; min-height: 48px; min-width: 0; max-width: 100%; box-sizing: border-box;
-    padding: 4px; flex-wrap: wrap;
+    height: auto;
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 4px;
+    flex-wrap: wrap;
   }
   html[data-ysm] ytcp-table-footer #page-control-container {
-    min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
   }
-  html[data-ysm] ytcp-table-footer #page-control-container :is(#page-size,.page-description,ytcp-icon-button) {
-    margin: 0; flex: none;
+  html[data-ysm]
+    ytcp-table-footer
+    #page-control-container
+    :is(#page-size, .page-description, ytcp-icon-button) {
+    margin: 0;
+    flex: none;
   }
 
   html[data-ysm] ytcp-banner-upload ytcp-banner-preview {
-    max-width: 100%; background-size: contain; background-repeat: no-repeat;
+    max-width: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
   }
   html[data-ysm] ytcp-shelf-list-item .content-container {
-    margin-inline-end: 0; min-width: 0; overflow-x: auto;
+    margin-inline-end: 0;
+    min-width: 0;
+    overflow-x: auto;
   }
-  html[data-ysm] ytcp-shelf-list-item #shelf-actions-menu { visibility: visible; opacity: 1; }
+  html[data-ysm] ytcp-shelf-list-item #shelf-actions-menu {
+    visibility: visible;
+    opacity: 1;
+  }
 
-  html[data-ysm] ytcp-banner-preview :is(svg,img) { max-width: 100%; height: auto; }
-  html[data-ysm] ytgn-video-translations-list ytcp-table-header .tablecell-language {
+  html[data-ysm] ytcp-banner-preview :is(svg, img) {
+    max-width: 100%;
+    height: auto;
+  }
+  html[data-ysm]
+    ytgn-video-translations-list
+    ytcp-table-header
+    .tablecell-language {
     min-width: 76px !important;
   }
-  html[data-ysm] ytgn-video-translations-list #language-header-name { width: auto; min-width: max-content; }
+  html[data-ysm] ytgn-video-translations-list #language-header-name {
+    width: auto;
+    min-width: max-content;
+  }
 }

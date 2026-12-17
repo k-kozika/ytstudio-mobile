@@ -1,93 +1,238 @@
 /* Current storefront. Its grid is computed from the desktop column count
    even when the main pane is narrower than the smallest breakpoint. */
 @media (max-width: 1119px) {
-  html[data-ysm] ytmus-storefront-section :is(.content.ytmus-storefront-section,
-    ytmus-content-page,ytmus-entity-list,ytmus-search-page,ytmus-storefront-footer) {
-    width: 100%; min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    ytmus-storefront-section
+    :is(
+      .content.ytmus-storefront-section,
+      ytmus-content-page,
+      ytmus-entity-list,
+      ytmus-search-page,
+      ytmus-storefront-footer
+    ) {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   html[data-ysm] .content.ytmus-storefront-section {
-    margin-top: 18px; padding-inline: var(--ysm-gutter);
+    margin-top: 18px;
+    padding-inline: var(--ysm-gutter);
   }
-  html[data-ysm] ytmus-storefront-nav .container { padding-inline: 4px; }
-  html[data-ysm] ytmus-storefront-nav :is(.navigation-tabs,.back-button-container) {
-    min-width: 0; margin-inline: 0; height: auto;
+  html[data-ysm] ytmus-storefront-nav .container {
+    padding-inline: 4px;
   }
-  html[data-ysm] ytmus-storefront-nav .navigation-tabs { flex-wrap: wrap; }
+  html[data-ysm]
+    ytmus-storefront-nav
+    :is(.navigation-tabs, .back-button-container) {
+    min-width: 0;
+    margin-inline: 0;
+    height: auto;
+  }
+  html[data-ysm] ytmus-storefront-nav .navigation-tabs {
+    flex-wrap: wrap;
+  }
   html[data-ysm] ytmus-search-page header {
-    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
-  html[data-ysm] ytmus-search-page :is(header > *,ytmus-search-bar,ytcp-filter-bar) {
-    width: 100%; max-width: 100%; min-width: 0; margin: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytmus-search-page
+    :is(header > *, ytmus-search-bar, ytcp-filter-bar) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytmus-storefront-footer li { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-  html[data-ysm] ytmus-storefront-footer :is(ul,div),
-  html[data-ysm] ytmus-entity-list :is(.header-section,.below-heading-container) {
-    max-width: 100%; min-width: 0; box-sizing: border-box; flex-wrap: wrap;
+  html[data-ysm] ytmus-storefront-footer li {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] ytmus-entity-list :is(.see-all-button,#sorting-selector) { margin: 0; }
-  html[data-ysm] ytmus-entity-list .heading { font-size: 21px; line-height: 1.4; overflow-wrap: anywhere; }
-  html[data-ysm] ytmus-entity-list :is(.list-container,.loading-container) {
-    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr));
-    gap: 12px; min-width: 0; width: 100%; container-type: inline-size;
+  html[data-ysm] ytmus-storefront-footer :is(ul, div),
+  html[data-ysm]
+    ytmus-entity-list
+    :is(.header-section, .below-heading-container) {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
   }
-  html[data-ysm] ytmus-entity-list :is(.list-container,.loading-container) > * {
-    grid-column: auto !important; min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytmus-entity-list :is(.see-all-button, #sorting-selector) {
+    margin: 0;
+  }
+  html[data-ysm] ytmus-entity-list .heading {
+    font-size: 21px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytmus-entity-list :is(.list-container, .loading-container) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+    container-type: inline-size;
+  }
+  html[data-ysm]
+    ytmus-entity-list
+    :is(.list-container, .loading-container)
+    > * {
+    grid-column: auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
     --ytcp-grid-self-width: 100% !important;
   }
-  html[data-ysm] ytmus-entity-list :is(.list-container,.loading-container):is(.track,.sfx),
-  html[data-ysm] ytmus-entity-list .list-container:has(ytmus-entity-list-item-track) {
-    grid-template-columns: minmax(0,1fr); gap: 0;
+  html[data-ysm]
+    ytmus-entity-list
+    :is(.list-container, .loading-container):is(.track, .sfx),
+  html[data-ysm]
+    ytmus-entity-list
+    .list-container:has(ytmus-entity-list-item-track) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
-  html[data-ysm] ytmus-entity-list :is(.artwork,.profile-image):not(.ytmus-entity-list-item-track) {
-    height: auto; aspect-ratio: 1/1;
+  html[data-ysm]
+    ytmus-entity-list
+    :is(.artwork, .profile-image):not(.ytmus-entity-list-item-track) {
+    height: auto;
+    aspect-ratio: 1/1;
   }
   html[data-ysm] ytmus-entity-list-item-track #row-container {
-    display: grid; height: auto; min-width: 0; align-items: center;
-    grid-template-columns: 48px minmax(0,1fr) 88px 64px;
+    display: grid;
+    height: auto;
+    min-width: 0;
+    align-items: center;
+    grid-template-columns: 48px minmax(0, 1fr) 88px 64px;
     grid-template-areas: "art name name duration" "tags tags voice badge" "wave wave actions actions";
-    gap: 4px 8px; padding: 10px 0;
+    gap: 4px 8px;
+    padding: 10px 0;
   }
-  html[data-ysm] ytmus-entity-list-item-track #row-container > .column-container {
-    width: auto !important; min-width: 0 !important; margin: 0; padding: 0 !important; max-width: 100% !important;
-    box-sizing: border-box; position: relative; inset: auto;
+  html[data-ysm]
+    ytmus-entity-list-item-track
+    #row-container
+    > .column-container {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    position: relative;
+    inset: auto;
   }
-  html[data-ysm] ytmus-entity-list-item-track .artwork-column { grid-area: art; min-height: 48px; }
-  html[data-ysm] ytmus-entity-list-item-track ytmus-play-button { left: 0; }
-  html[data-ysm] ytmus-entity-list-item-track :is(.title-column,.sfx-title-column) { grid-area: name; }
-  html[data-ysm] ytmus-entity-list-item-track .duration-column { grid-area: duration; text-align: end; }
-  html[data-ysm] ytmus-entity-list-item-track :is(.mood-and-genre-column,.category-column,.sfx-category-column) {
+  html[data-ysm] ytmus-entity-list-item-track .artwork-column {
+    grid-area: art;
+    min-height: 48px;
+  }
+  html[data-ysm] ytmus-entity-list-item-track ytmus-play-button {
+    left: 0;
+  }
+  html[data-ysm]
+    ytmus-entity-list-item-track
+    :is(.title-column, .sfx-title-column) {
+    grid-area: name;
+  }
+  html[data-ysm] ytmus-entity-list-item-track .duration-column {
+    grid-area: duration;
+    text-align: end;
+  }
+  html[data-ysm]
+    ytmus-entity-list-item-track
+    :is(.mood-and-genre-column, .category-column, .sfx-category-column) {
     grid-area: tags;
   }
-  html[data-ysm] ytmus-entity-list-item-track .vocalness-column { grid-area: voice; }
-  html[data-ysm] ytmus-entity-list-item-track .social-proof-badge-column { grid-area: badge; }
-  html[data-ysm] ytmus-entity-list-item-track .waveform-column { grid-area: wave; }
-  html[data-ysm] ytmus-entity-list-item-track :is(.actions-column,.actions-short-column) {
-    grid-area: actions; justify-self: end; flex-wrap: wrap;
+  html[data-ysm] ytmus-entity-list-item-track .vocalness-column {
+    grid-area: voice;
   }
-  html[data-ysm] ytmus-entity-list-item-track ytmus-more-actions-menu { margin: 0; }
+  html[data-ysm] ytmus-entity-list-item-track .social-proof-badge-column {
+    grid-area: badge;
+  }
+  html[data-ysm] ytmus-entity-list-item-track .waveform-column {
+    grid-area: wave;
+  }
+  html[data-ysm]
+    ytmus-entity-list-item-track
+    :is(.actions-column, .actions-short-column) {
+    grid-area: actions;
+    justify-self: end;
+    flex-wrap: wrap;
+  }
+  html[data-ysm] ytmus-entity-list-item-track ytmus-more-actions-menu {
+    margin: 0;
+  }
   html[data-ysm] ytmus-storefront-player {
-    height: auto; flex: none; grid-template-columns: minmax(0,1fr) auto;
-    gap: 4px; padding: 4px 8px; box-sizing: border-box;
+    height: auto;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+    padding: 4px 8px;
+    box-sizing: border-box;
   }
   html[data-ysm] ytmus-storefront-player .middle {
-    grid-column: 1 / -1; grid-row: 1; flex-wrap: wrap; gap: 4px;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    flex-wrap: wrap;
+    gap: 4px;
   }
-  html[data-ysm] ytmus-storefront-player :is(.start,.end,.title-and-artist,.volume-control,
-    .waveform,ytmus-add-to-collection-button.left-align) {
-    min-width: 0; margin-inline: 0; flex-wrap: wrap;
+  html[data-ysm]
+    ytmus-storefront-player
+    :is(
+      .start,
+      .end,
+      .title-and-artist,
+      .volume-control,
+      .waveform,
+      ytmus-add-to-collection-button.left-align
+    ) {
+    min-width: 0;
+    margin-inline: 0;
+    flex-wrap: wrap;
   }
-  html[data-ysm] ytmus-storefront-player .title-and-artist { max-width: 42%; }
-  html[data-ysm] ytmus-storefront-player .waveform { flex: 1 1 90px; }
-  html[data-ysm] ytmus-storefront-player :is(.flex-margin-shrink,.flex-margin-grow) { display: none; }
-  html[data-ysm] ytmus-storefront-player #volume-slider { width: 68px; opacity: 1; }
-  html[data-ysm] ytmus-empty-section :is(.title,.subtitle) { width: auto; max-width: 100%; overflow-wrap: anywhere; }
-  html[data-ysm] ytmus-storefront-footer ytcp-hover-anchor { margin: 0; }
-  html[data-ysm] ytmus-storefront-section :is(.loading-container,.loading) { overflow: clip; }
+  html[data-ysm] ytmus-storefront-player .title-and-artist {
+    max-width: 42%;
+  }
+  html[data-ysm] ytmus-storefront-player .waveform {
+    flex: 1 1 90px;
+  }
+  html[data-ysm]
+    ytmus-storefront-player
+    :is(.flex-margin-shrink, .flex-margin-grow) {
+    display: none;
+  }
+  html[data-ysm] ytmus-storefront-player #volume-slider {
+    width: 68px;
+    opacity: 1;
+  }
+  html[data-ysm] ytmus-empty-section :is(.title, .subtitle) {
+    width: auto;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  html[data-ysm] ytmus-storefront-footer ytcp-hover-anchor {
+    margin: 0;
+  }
+  html[data-ysm] ytmus-storefront-section :is(.loading-container, .loading) {
+    overflow: clip;
+  }
 }
 
 @media (max-width: 1119px), (any-pointer: coarse) {
-  html[data-ysm] ytmus-entity-list-item-track #row-container :is(ytmus-play-button,
-    ytmus-add-to-collection-button,ytmus-terms-icon,ytmus-more-actions-menu,ytmus-download-button) {
-    visibility: visible; opacity: 1;
+  html[data-ysm]
+    ytmus-entity-list-item-track
+    #row-container
+    :is(
+      ytmus-play-button,
+      ytmus-add-to-collection-button,
+      ytmus-terms-icon,
+      ytmus-more-actions-menu,
+      ytmus-download-button
+    ) {
+    visibility: visible;
+    opacity: 1;
   }
 }

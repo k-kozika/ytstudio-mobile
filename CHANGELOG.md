@@ -2,6 +2,10 @@
 
 This changelog summarizes the main features and changes documented in the verification notes for each version.
 
+## v0.1.12
+
+Added the Apache License 2.0 to the repository and declared `Apache-2.0` in the userscript metadata.
+
 ## v0.1.11
 
 The published userscript now preserves formatting in both JavaScript and CSS for easier review on Greasy Fork. GitHub Releases now include the built userscript.

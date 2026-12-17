@@ -1,64 +1,149 @@
 /* Both the current ytcp-navigation and older settings forms appear in Studio.
    Keep the menu and the selected page separately scrollable vertically. */
 @media (max-width: 959px) {
-  html[data-ysm] ytcp-settings-dialog :is(#dialog,.ytcpDialogYtcpDialogDialog) {
-    width: var(--ysm-width) !important; max-width: var(--ysm-width) !important;
-    margin: 0 !important; height: min(680px,var(--ysm-room)) !important;
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(#dialog, .ytcpDialogYtcpDialogDialog) {
+    width: var(--ysm-width) !important;
+    max-width: var(--ysm-width) !important;
+    margin: 0 !important;
+    height: min(680px, var(--ysm-room)) !important;
   }
-  html[data-ysm] ytcp-settings-dialog :is(ytcp-navigation,#main.ytcp-settings-dialog) {
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(ytcp-navigation, #main.ytcp-settings-dialog) {
     --ytcp-navigation-content-width: 100%;
-    flex-direction: column; width: 100%; min-width: 0; min-height: 0;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
   }
-  html[data-ysm] ytcp-settings-dialog :is(ytcp-navigation .nav-drawer,#main.ytcp-settings-dialog > #menu) {
-    flex: none; min-width: 0; width: 100%; max-width: 100%;
-    max-height: min(26dvh,calc(var(--ysm-room) * .26)); overflow-y: auto;
-    border-inline-end: 0; border-bottom: 1px solid var(--ysm-line);
-    padding: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(ytcp-navigation .nav-drawer, #main.ytcp-settings-dialog > #menu) {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(26dvh, calc(var(--ysm-room) * 0.26));
+    overflow-y: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--ysm-line);
+    padding: 0;
+    box-sizing: border-box;
   }
   html[data-ysm] ytcp-settings-dialog ytcp-navigation #menu {
-    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(148px,100%),1fr));
-    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
+    padding: 0;
+    margin: 0;
   }
   html[data-ysm] ytcp-settings-dialog #menu .menu-item {
-    margin: 0 2px; min-width: 0; max-height: none; min-height: 44px;
+    margin: 0 2px;
+    min-width: 0;
+    max-height: none;
+    min-height: 44px;
   }
-  html[data-ysm] ytcp-settings-dialog #menu .ve-container { padding-inline: 8px; min-width: 0; align-items: center; }
+  html[data-ysm] ytcp-settings-dialog #menu .ve-container {
+    padding-inline: 8px;
+    min-width: 0;
+    align-items: center;
+  }
   html[data-ysm] ytcp-settings-dialog #menu .title-text {
-    white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; padding-block: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.35;
+    padding-block: 6px;
   }
-  html[data-ysm] ytcp-settings-dialog :is(ytcp-navigation #content,#form-container) {
-    box-sizing: border-box; flex: 1 1 0; width: 100%; max-width: 100%;
-    min-width: 0; min-height: 0; padding-inline: var(--ysm-gutter);
-    overflow-y: auto; overflow-wrap: anywhere;
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(ytcp-navigation #content, #form-container) {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding-inline: var(--ysm-gutter);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
   }
-  html[data-ysm] ytcp-settings-dialog :is(#content > *,#form-container > *,#currency-container,
-    .moderation-container,.viewer-post-settings-subcontainer,ytcp-form-select,ytcp-form-input-container,
-    #user-cell-content,#access-trigger,ytcp-sticky-header,tp-yt-paper-tabs) {
-    max-width: 100%; min-width: 0; box-sizing: border-box;
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(
+      #content > *,
+      #form-container > *,
+      #currency-container,
+      .moderation-container,
+      .viewer-post-settings-subcontainer,
+      ytcp-form-select,
+      ytcp-form-input-container,
+      #user-cell-content,
+      #access-trigger,
+      ytcp-sticky-header,
+      tp-yt-paper-tabs
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
-  html[data-ysm] ytcp-settings-dialog ytcp-sticky-header { margin-inline: 0; }
-  html[data-ysm] ytcp-settings-dialog :is(ytcp-community-settings,ytcp-channel-settings)
-    :is(ytcp-form-select,ytcp-select,[id$="-select"]) {
-    min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm] ytcp-settings-dialog ytcp-sticky-header {
+    margin-inline: 0;
+  }
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(ytcp-community-settings, ytcp-channel-settings)
+    :is(ytcp-form-select, ytcp-select, [id$="-select"]) {
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 @media (max-width: 639px) {
-  html[data-ysm] ytcp-settings-dialog :is(.settings-row,.verification-row-container,
-    #verification-status-container,.verification-button-container) {
-    flex-direction: column; gap: 12px;
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(
+      .settings-row,
+      .verification-row-container,
+      #verification-status-container,
+      .verification-button-container
+    ) {
+    flex-direction: column;
+    gap: 12px;
   }
-  html[data-ysm] ytcp-settings-dialog :is(.settings-column,.settings-column-ads-preferences,
-    .verification-column-container) { padding-inline: 0; width: 100%; box-sizing: border-box; }
+  html[data-ysm]
+    ytcp-settings-dialog
+    :is(
+      .settings-column,
+      .settings-column-ads-preferences,
+      .verification-column-container
+    ) {
+    padding-inline: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
   html[data-ysm] ytcp-settings-dialog .viewer-post-settings-subcontainer {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   html[data-ysm] ytcp-settings-dialog ytcp-permissions-user-table #user-table {
-    min-width: 0; width: 100%;
+    min-width: 0;
+    width: 100%;
   }
-  html[data-ysm] ytcp-settings-dialog ytcp-permissions-user-table :is(.user-row,#table-header) {
-    height: auto; align-items: center; flex-wrap: wrap;
+  html[data-ysm]
+    ytcp-settings-dialog
+    ytcp-permissions-user-table
+    :is(.user-row, #table-header) {
+    height: auto;
+    align-items: center;
+    flex-wrap: wrap;
   }
-  html[data-ysm] ytcp-settings-dialog ytcp-permissions-user-table :is(.cell,.cell-header,#user-details) {
-    min-width: 0 !important; max-width: 100%; box-sizing: border-box;
+  html[data-ysm]
+    ytcp-settings-dialog
+    ytcp-permissions-user-table
+    :is(.cell, .cell-header, #user-details) {
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
